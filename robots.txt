@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alpha-ai01.github.io/channel-m-landing-page/sitemap.xml
