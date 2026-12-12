@@ -372,6 +372,83 @@
             body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
             #ai-widget { bottom: calc(5.2rem + env(safe-area-inset-bottom)); right: .75rem; }
         }
+
+        section[id] { padding-block: 3.75rem; scroll-margin-top: 5rem; }
+        #faq, #contact { padding-block: 3.5rem; }
+        .glass-panel { transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease; }
+        .glass-panel:hover { transform: translateY(-2px); }
+        .glass-nav > div > div { height: 4.25rem; }
+        .glass-nav nav { gap: 1.1rem; font-size: .8125rem; }
+        .glass-nav > div > div > a:first-child { gap: .6rem; }
+        .glass-nav > div > div > a:first-child > div:first-child { width: 2.25rem; height: 2.25rem; border-radius: .7rem; }
+        .glass-nav > div > div > a:first-child > div:last-child > span:first-child { font-size: 1.2rem; }
+        .glass-nav > div > div > a:first-child > div:last-child > span:last-child { padding: .1rem .45rem; font-size: .6rem; line-height: 1.25; }
+        .glass-nav [data-theme-toggle] { width: 2.25rem; height: 2.25rem; border-radius: .7rem; }
+        .glass-nav [role="group"] { padding: .15rem; }
+        .glass-nav .lang-btn { padding: .35rem .55rem; }
+        .glass-nav .fb-link { padding: .55rem .8rem; font-size: .8rem; }
+        body > section:first-of-type { padding-top: 6.75rem; padding-bottom: 3.5rem; }
+        body > section:first-of-type h1 { font-size: clamp(1.7rem, 4.5vw, 3rem) !important; line-height: 1.18 !important; margin-bottom: 1rem; }
+        body > section:first-of-type h1 br { display: none; }
+        body > section:first-of-type p { font-size: clamp(.9rem, 1.4vw, 1.05rem) !important; line-height: 1.7; margin-bottom: 1.25rem; }
+        body > section:first-of-type .grid.lg\:grid-cols-12 { gap: 2rem; }
+        #labs-card { padding: 1.25rem; }
+        #labs-card .space-y-4 { gap: .65rem; }
+        #labs-card .space-y-4 > div { padding: .7rem; gap: .7rem; }
+        #labs-card .space-y-4 > div > div:first-child { width: 2.5rem; height: 2.5rem; font-size: 1rem; border-radius: .7rem; }
+        #labs-card .space-y-4 .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
+        #model-strip { padding-block: .65rem; }
+        #model-strip > div { padding: .75rem; border: 1px solid var(--border-color); border-radius: 1rem; background: var(--card-bg); }
+        #model-strip p { margin-bottom: .5rem; font-size: .65rem; }
+        #model-strip .flex { gap: .4rem; font-size: .75rem; }
+        #model-strip .flex span { padding: .3rem .6rem; line-height: 1.35; }
+        #installment .glass-panel, #repair-quote .glass-panel { padding: 1.25rem; }
+        #installment .down-btn, #installment .month-btn { padding-block: .45rem; font-size: .8rem; }
+        .installment-result { padding: 1rem; gap: .8rem; }
+        .installment-result__summary { min-width: 0; width: 100%; }
+        .installment-result__summary > div:nth-child(2) { font-size: 1.65rem; }
+        .installment-result__summary .fb-link { padding: .65rem .8rem; font-size: .8rem; }
+        .installment-result > button { padding: .65rem .8rem; }
+        #repair-quote .brand-btn { padding: .55rem .5rem; }
+        #repair-quote .issue-btn { padding: .75rem; gap: .65rem; }
+        #device-model-input { padding-block: .65rem; }
+        #generated-quote-text { padding: .75rem; font-size: .875rem; white-space: pre-line; }
+        #board { padding-block: 3.5rem; }
+        #board-grid img, .board-fallback { aspect-ratio: 16 / 8; }
+        #board-grid article { border-radius: 1.25rem; }
+        #board-grid article > div { padding: 1rem; }
+        #board-grid article h3 { font-size: 1rem; line-height: 1.45; }
+        #board-grid article .line-clamp-3 { margin-bottom: .75rem; font-size: .8125rem; }
+        #board-grid article button { font-size: .8125rem; }
+        #faq details { padding-inline: 1rem; }
+        #faq summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .85rem; padding-right: 0; font-size: .9rem; }
+        #faq summary::after { content: "+"; flex: 0 0 auto; color: var(--accent-color); font-size: 1.25rem; font-weight: 500; line-height: 1; }
+        #faq details[open] summary::after { content: "−"; }
+        #faq details > p { padding-bottom: .9rem; font-size: .85rem; }
+        #contact article { padding: 1.25rem; border-radius: 1.25rem; }
+        #contact article a[href^="tel:"] { padding: .6rem .75rem; font-size: 1rem; }
+        #contact article .copy-phone, #contact article .fb-link, #contact article a[href*="maps.google"] { padding-block: .65rem; font-size: .85rem; }
+        #location { padding-block: 3.5rem; }
+        #location .lg\:col-span-6 { padding: 1.5rem; }
+        #location .lg\:col-span-6 .space-y-5 { gap: 1rem; }
+        #location .lg\:col-span-6 .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+        #ai-chat-panel { height: min(410px, 58vh); width: min(330px, calc(100vw - 1.5rem)); border-radius: 1.25rem; }
+        #ai-toggle { padding: .65rem .85rem; font-size: .875rem; }
+        #ai-widget { max-width: calc(100vw - 1.5rem); }
+
+        @media (max-width: 767px) {
+            section[id], #faq, #contact { padding-block: 2.75rem; }
+            body > section:first-of-type { padding-top: 6rem; padding-bottom: 2.5rem; }
+            body > section:first-of-type h1 { font-size: clamp(1.65rem, 7vw, 2.2rem) !important; }
+            body > section:first-of-type .grid.lg\:grid-cols-12 { gap: 1.5rem; }
+            #labs-card { padding: 1rem; }
+            #labs-card .space-y-4 > div { align-items: flex-start; }
+            #labs-card .space-y-4 > div > span { flex: 0 0 auto; padding-inline: .45rem; font-size: .65rem; }
+            .installment-result { align-items: stretch; }
+            #location .lg\:col-span-6 { padding: 1.25rem; }
+            #ai-widget { right: .5rem; }
+            #ai-chat-panel { height: min(55vh, 390px); width: min(330px, calc(100vw - 1rem)); }
+        }
     </style>
 </head>
 <body class="tech-grid-bg antialiased selection:bg-cyan-400 selection:text-slate-950">
@@ -478,14 +555,13 @@
                     </div>
 
                     <h1 class="font-bold tracking-tight text-white leading-[1.25] mb-6" style="font-size: clamp(1.75rem, 6.5vw, 3.5rem); word-break: break-word; overflow-wrap: break-word;">
-                        ซื้อมือถือชลบุรี ผ่อนง่าย รับซื้อขายเทิร์น <br class="hidden sm:inline">
-                        <span class="text-sky-300">
-                            ซ่อมมือถือชลบุรีมาตรฐานช่างมืออาชีพ
-                        </span>
+                        <span class="block" data-i18n="heroTitlePrimary">ซื้อ ขาย เทิร์น และผ่อนมือถือ</span>
+                        <span class="block text-sky-300" data-i18n="heroTitleSecondary">ซ่อมมือถือครบวงจรในชลบุรี</span>
                     </h1>
 
                     <p class="text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" style="font-size: clamp(0.95rem, 3.5vw, 1.15rem);">
-                        <strong class="text-white font-semibold">ผ่อนมือถือชลบุรี ผ่อนไอโฟนชลบุรี ด้วยบัตรประชาชนใบเดียว ไม่ใช้บัตรเครดิต ผ่านไฟแนนซ์และผ่อนไปใช้ไป</strong> พร้อม <span class="text-cyan-300">รับซื้อเทิร์นมือถือมือสองสภาพนางฟ้า ไอโฟนมือสองชลบุรี ไอแพดมือสองชลบุรี</span> และซ่อมไอโฟน ซ่อมไอแพด ซ่อมแอนดรอยด์ ตรวจเช็กอาการเสียฟรี
+                        <strong class="text-white font-semibold" data-i18n="heroInstallment">ซื้อ ขาย เทิร์น และผ่อนผ่านไฟแนนซ์ ใช้บัตรประชาชนใบเดียว ไม่ใช้บัตรเครดิต</strong><br>
+                        <span class="text-cyan-300" data-i18n="heroRepair">ซ่อม iPhone, iPad และ Android พร้อมตรวจเช็กอาการฟรี</span>
                     </p>
 
                     <!-- Dual CTA Buttons -->
@@ -522,7 +598,7 @@
                     <div class="relative mx-auto max-w-md animate-float">
                         <!-- Decorative Tech Frame -->
                         <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-3xl blur opacity-25"></div>
-                        <div class="relative glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-400/25">
+                        <div id="labs-card" class="relative glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-400/25">
                             <div class="flex items-center justify-between mb-6">
                                 <div class="flex items-center gap-2">
                                     <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -541,7 +617,7 @@
                                         <i class="fa-solid fa-mobile-screen-button"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white truncate">จำหน่าย & ผ่อนมือถือทุกรุ่น</div>
+                                        <div class="text-sm font-semibold text-white">จำหน่าย & ผ่อนมือถือทุกรุ่น</div>
                                         <div class="text-xs text-slate-400">ใช้บัตรประชาชนใบเดียว ผ่อนผ่านไฟแนนซ์</div>
                                     </div>
                                     <span class="text-xs font-medium text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/30">พร้อมบริการ</span>
@@ -552,7 +628,7 @@
                                         <i class="fa-solid fa-microchip"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white truncate">เปลี่ยนจอ OLED / แบตเตอรี่ / ซ่อมบอร์ด</div>
+                                        <div class="text-sm font-semibold text-white">เปลี่ยนจอ OLED / แบตเตอรี่ / ซ่อมบอร์ด</div>
                                         <div class="text-xs text-slate-400">iPhone • iPad • Samsung • Android</div>
                                     </div>
                                     <span class="text-xs font-medium text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-lg border border-cyan-500/30">รอรับได้</span>
@@ -563,7 +639,7 @@
                                         <i class="fa-solid fa-key"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white truncate">กู้คืน Apple ID / iCloud / Gmail</div>
+                                        <div class="text-sm font-semibold text-white">กู้คืน Apple ID / iCloud / Gmail</div>
                                         <div class="text-xs text-slate-400">ย้ายข้อมูล แก้เครื่องค้าง ปลดล็อกระบบ</div>
                                     </div>
                                     <span class="text-xs font-medium text-sky-400 bg-sky-950/80 px-2.5 py-1 rounded-lg border border-sky-500/30">เชี่ยวชาญ</span>
@@ -582,7 +658,7 @@
     </section>
 
     <!-- Popular models supported for sale, installment and repair -->
-    <div class="border-y border-slate-200 bg-white py-4" aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ">
+    <div id="model-strip" class="border-y border-slate-200 bg-white py-4" aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p class="mb-3 text-center text-xs font-bold uppercase tracking-wider text-sky-700">รับซื้อ ขาย เทิร์น ผ่อน และซ่อม</p>
             <div class="flex flex-wrap justify-center gap-2 text-sm font-semibold text-slate-700">
@@ -830,8 +906,8 @@
                         </div>
 
                         <!-- Result Output Box -->
-                        <div class="p-5 sm:p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div>
+                        <div class="installment-result p-5 sm:p-6 rounded-2xl bg-slate-950/90 border border-cyan-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="installment-result__summary">
                                 <div class="text-xs text-cyan-400 font-medium mb-1">ยอดผ่อนชำระต่อเดือนโดยประมาณ</div>
                                 <div class="font-display text-3xl sm:text-4xl font-bold text-white">
                                     ฿<span id="monthly-payment">1,599</span> <span class="text-sm font-sans font-normal text-slate-400">/ เดือน</span>
@@ -962,8 +1038,10 @@
                         <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider">ข้อความสำหรับส่งสอบถามทางร้าน</span>
                         <span class="text-xs text-slate-400">ตรวจเช็กอาการฟรี</span>
                     </div>
-                    <p id="generated-quote-text" class="text-sm sm:text-base text-slate-200 bg-slate-900/80 p-4 rounded-xl border border-slate-800 mb-4 leading-relaxed">
-                        สวัสดีครับ/ค่ะ ร้าน Channel M (เซ็นทรัลชลบุรี ชั้น 2) ขอสอบถามประเมินราคาซ่อม [iPhone] อาการ: หน้าจอแตก / เปลี่ยนจอ OLED ครับ/ค่ะ
+                    <p id="generated-quote-text" class="text-sm sm:text-base text-slate-200 bg-slate-900/80 p-4 rounded-xl border border-slate-800 mb-4 leading-relaxed whitespace-pre-line">
+                        รุ่น: iPhone
+                        อาการ: หน้าจอแตก / เปลี่ยนจอ OLED
+                        หมายเหตุ: ตรวจเช็กอาการฟรีก่อนแจ้งราคา
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <button type="button" onclick="copyRepairQuote()" class="primary-action flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all">
@@ -1259,7 +1337,10 @@
         <section id="ai-chat-panel" class="mb-3 h-[min(480px,70vh)] w-[min(350px,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl" hidden aria-label="TechSmartFix AI chat">
             <div class="flex items-center justify-between bg-slate-900 px-4 py-3 text-white">
                 <div><p class="font-semibold" data-i18n="aiTitle">ผู้ช่วย AI</p><p class="text-xs text-slate-300" data-i18n="aiPowered">เชื่อมต่อ TechSmartFix AI</p></div>
-                <button id="ai-close" type="button" class="rounded-lg px-3 py-2 text-white" aria-label="Close AI chat"><i class="fa-solid fa-xmark"></i></button>
+                <div class="flex items-center gap-1">
+                    <button id="ai-minimize" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ย่อหน้าต่างแชท" title="ย่อหน้าต่างแชท"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                    <button id="ai-close" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ปิดหน้าต่างแชท" title="ปิดหน้าต่างแชท"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                </div>
             </div>
             <iframe title="TechSmartFix AI Assistant" src="https://www.techsmartfix-it.org" class="h-[calc(100%-7rem)] w-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <div class="flex items-center justify-between gap-2 border-t border-slate-200 px-3 py-2">
@@ -1520,6 +1601,10 @@
                 aiEmbedHint: 'If chat does not load, open the full chat.', aiFull: 'Open full chat',
                 aiLabel: 'Ask AI Assistant', chatInstallment: 'Chat about installments and eligibility',
                 chatRepairQuote: 'Chat with a technician',
+                heroTitlePrimary: 'Buy, sell, trade in or finance a phone',
+                heroTitleSecondary: 'Complete mobile repairs in Chonburi',
+                heroInstallment: 'Finance options with one national ID; no credit card required',
+                heroRepair: 'iPhone, iPad and Android repairs with a free diagnosis',
                 'ซื้อมือถือ ผ่อนง่าย': 'Buy a phone with easy installments',
                 'ซ่อมด่วนมาตรฐานช่างมืออาชีพ': 'Fast repairs by professional technicians',
                 'ซื้อมือถือ & ผ่อนผ่านไฟแนนซ์': 'Buy phones & installments through a finance provider',
@@ -1641,6 +1726,12 @@
         function setLanguage(language) {
             currentPageLanguage = language === 'en' ? 'en' : 'th';
             document.documentElement.lang = currentPageLanguage;
+            const aiMinimize = document.getElementById('ai-minimize');
+            const aiClose = document.getElementById('ai-close');
+            aiMinimize.setAttribute('aria-label', currentPageLanguage === 'en' ? 'Minimize AI chat' : 'ย่อหน้าต่างแชท');
+            aiMinimize.title = currentPageLanguage === 'en' ? 'Minimize chat' : 'ย่อหน้าต่างแชท';
+            aiClose.setAttribute('aria-label', currentPageLanguage === 'en' ? 'Close AI chat' : 'ปิดหน้าต่างแชท');
+            aiClose.title = currentPageLanguage === 'en' ? 'Close chat' : 'ปิดหน้าต่างแชท';
             document.querySelectorAll('.lang-btn').forEach(button => {
                 const active = button.dataset.lang === currentPageLanguage;
                 button.setAttribute('aria-pressed', String(active));
@@ -1812,14 +1903,18 @@
             aiPanel.hidden = true;
             aiToggle.setAttribute('aria-expanded', 'false');
         });
+        document.getElementById('ai-minimize').addEventListener('click', () => {
+            aiPanel.hidden = true;
+            aiToggle.setAttribute('aria-expanded', 'false');
+        });
 
         function updateQuoteMessage() {
             const model = document.getElementById('device-model-input').value.trim();
             const device = model ? `${selectedBrand}${currentPageLanguage === 'en' ? ' model ' : ' รุ่น '}${model}` : selectedBrand;
             const issue = currentPageLanguage === 'en' ? (PAGE_LANG.en[selectedIssue] || selectedIssue) : selectedIssue;
             const message = currentPageLanguage === 'en'
-                ? `Hello Channel M, I would like a repair estimate for ${device}. Issue: ${issue}.`
-                : `สวัสดีครับ/ค่ะ ร้าน Channel M (เซ็นทรัลชลบุรี ชั้น 2) ขอสอบถามประเมินราคาซ่อม [${device}] อาการ: ${issue} ครับ/ค่ะ`;
+                ? `Model: ${device}\nIssue: ${issue}\nNotes: Free diagnosis; price confirmed before repair.`
+                : `รุ่น: ${device}\nอาการ: ${issue}\nหมายเหตุ: ตรวจเช็กอาการฟรีก่อนแจ้งราคา`;
             document.getElementById('generated-quote-text').textContent = message;
         }
 
