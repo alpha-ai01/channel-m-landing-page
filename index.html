@@ -34,6 +34,10 @@
       "name": "Channel M",
       "url": "https://alpha-ai01.github.io/channel-m-landing-page/",
       "telephone": ["+66-86-577-5555", "+66-64-993-5445"],
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=61596390506237",
+        "https://line.me/ti/p/xmXaoUxuSE"
+      ],
       "priceRange": "$$",
       "description": "Channel M ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี ซื้อ ขาย เทิร์น ผ่อนผ่านไฟแนนซ์ และซ่อม iPhone, iPad, Android ครบวงจร",
       "address": {
@@ -317,6 +321,11 @@
             color: #e2e8f0 !important;
         }
         .fb-link:hover, .primary-action:hover { background-image: linear-gradient(to right, #155e75, #1e40af) !important; }
+        .line-link {
+            background: #06c755 !important;
+            color: #fff !important;
+        }
+        .line-link:hover { background: #05b34c !important; }
         #ai-toggle { background-color: #1e293b !important; color: #e2e8f0 !important; }
         #ai-toggle:hover { background-color: #243147 !important; }
         html[data-theme="light"] #ai-toggle { background-color: var(--card-bg) !important; color: var(--heading-color) !important; }
@@ -352,6 +361,7 @@
         }
         [class*="text-rose-"] { color: var(--danger-color) !important; }
         .fb-link, .primary-action, #ai-toggle { color: #e2e8f0 !important; }
+        .line-link { color: #fff !important; }
         [class~="hover:text-white"]:hover { color: var(--heading-color) !important; }
         [class*="hover:text-cyan-"]:hover, [class*="hover:text-sky-"]:hover,
         [class*="hover:text-blue-"]:hover { color: var(--accent-color) !important; }
@@ -500,7 +510,7 @@
         .installment-result { padding: 1rem; gap: .8rem; }
         .installment-result__summary { min-width: 0; width: 100%; }
         .installment-result__summary > div:nth-child(2) { font-size: 1.65rem; }
-        .installment-result__summary .fb-link { padding: .65rem .8rem; font-size: .8rem; }
+        .installment-chat-actions > a { min-width: 0; padding: .65rem .5rem; font-size: .75rem; }
         .installment-result > button { padding: .65rem .8rem; }
         #repair-quote .brand-btn { padding: .55rem .5rem; }
         #repair-quote .brand-btn span { font-size: .625rem; line-height: 1.25; }
@@ -521,7 +531,7 @@
         #faq details > p { padding-bottom: .9rem; font-size: .85rem; }
         #contact article { padding: 1.25rem; border-radius: 1.25rem; }
         #contact article a[href^="tel:"] { padding: .6rem .75rem; font-size: 1rem; }
-        #contact article .copy-phone, #contact article .fb-link, #contact article a[href*="maps.google"] { padding-block: .65rem; font-size: .85rem; }
+        #contact article .copy-phone, #contact article .fb-link, #contact article .line-link, #contact article a[href*="maps.google"] { padding-block: .65rem; font-size: .85rem; }
         #location { padding-block: 3.5rem; }
         #location .lg\:col-span-6 { padding: 1.5rem; }
         #location .lg\:col-span-6 .space-y-5 { gap: 1rem; }
@@ -1043,9 +1053,18 @@
                                 <div class="font-display text-3xl sm:text-4xl font-bold text-white">
                                     ฿<span id="monthly-payment">1,599</span> <span class="text-sm font-sans font-normal text-slate-400">/ เดือน</span>
                                 </div>
-                                <a class="fb-link mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-facebook-messenger"></i><span data-i18n="chatInstallment">แชทสอบถามค่างวดและเช็กสิทธิ์</span>
-                                </a>
+                                <div class="installment-chat-actions mt-3 grid grid-cols-2 gap-2">
+                                    <a class="fb-link flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-center text-xs font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-facebook-messenger shrink-0"></i><span class="leading-tight" data-i18n="chatInstallment">แชทสอบถามค่างวดและเช็กสิทธิ์</span>
+                                    </a>
+                                    <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link flex min-w-0 items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-xs font-bold">
+                                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                                            <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
+                                            <text x="20" y="21" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700">LINE</text>
+                                        </svg>
+                                        <span class="leading-tight" data-i18n="chatOnLine">ทักแชท LINE</span>
+                                    </a>
+                                </div>
                                 <div class="text-xs text-slate-400 mt-1">
                                     เงินดาวน์ประมาณ <span id="down-amount" class="text-slate-200 font-medium">฿1,890</span> • ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)
                                 </div>
@@ -1219,9 +1238,18 @@
                             <span>ดูพิกัดหน้าร้าน</span>
                         </a>
                     </div>
-                    <a class="fb-link mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-facebook-messenger"></i><span data-i18n="chatRepairQuote">แชทสอบถามช่าง</span>
-                    </a>
+                    <div class="mt-3 grid grid-cols-2 gap-2">
+                        <a class="fb-link flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-center text-xs font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-messenger shrink-0"></i><span class="leading-tight" data-i18n="chatRepairQuote">แชทสอบถามช่าง</span>
+                        </a>
+                        <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link flex min-w-0 items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-xs font-bold">
+                            <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                                <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
+                                <text x="20" y="21" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700">LINE</text>
+                            </svg>
+                            <span class="leading-tight" data-i18n="chatOnLine">ทักแชท LINE</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1336,6 +1364,13 @@
                     <a href="tel:0865775555" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">086-577-5555 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
                     <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="086-577-5555"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
                     <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatSales">แชทฝ่ายขาย</span></a>
+                    <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center font-semibold">
+                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                            <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
+                            <text x="20" y="21" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700">LINE</text>
+                        </svg>
+                        <span data-i18n="contactLineChat">แชท LINE ฝ่ายขาย / ช่าง</span>
+                    </a>
                 </article>
                 <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-xl text-indigo-700"><i class="fa-solid fa-screwdriver-wrench"></i></div>
@@ -1344,6 +1379,13 @@
                     <a href="tel:0649935445" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">064-993-5445 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
                     <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="064-993-5445"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
                     <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatRepair">แชทปรึกษาช่าง</span></a>
+                    <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center font-semibold">
+                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                            <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
+                            <text x="20" y="21" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700">LINE</text>
+                        </svg>
+                        <span data-i18n="contactLineChat">แชท LINE ฝ่ายขาย / ช่าง</span>
+                    </a>
                 </article>
                 <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-xl text-emerald-700"><i class="fa-solid fa-location-dot"></i></div>
@@ -1504,6 +1546,13 @@
                 <div class="flex min-w-0 flex-col gap-2">
                     <a href="https://www.facebook.com/profile.php?id=61596390506237" target="_blank" rel="noopener noreferrer" class="fb-link footer-action inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-700">
                         <i class="fa-brands fa-facebook" aria-hidden="true"></i><span data-i18n="footerFacebook">Facebook เพจร้าน</span>
+                    </a>
+                    <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link footer-action inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center font-semibold">
+                        <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+                            <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
+                            <text x="20" y="21" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700">LINE</text>
+                        </svg>
+                        <span data-i18n="footerLine">LINE ร้าน</span>
                     </a>
                     <a href="https://share.google/LpzQkxGI5LINBqWep" target="_blank" rel="noopener noreferrer" class="footer-action inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-center font-semibold text-slate-100 hover:bg-slate-700">
                         <i class="fa-solid fa-map-location-dot text-cyan-400" aria-hidden="true"></i><span data-i18n="footerMap">ตำแหน่งร้าน / เปิดแผนที่</span>
@@ -1830,6 +1879,7 @@
                 salesDesc: 'Ask about devices, prices and installment options.', repairContact: 'Repairs & data recovery',
                 repairDesc: 'Talk to a technician, describe an issue or book a service.',
                 copyNumber: 'Copy number', chatSales: 'Chat with sales', chatRepair: 'Chat with a technician',
+                contactLineChat: 'LINE Chat',
                 storeLocation: 'Visit our store', storeDetails: 'Channel M, 2nd Floor, e-center Zone (Opposite/In front of True Shop), Central Chonburi',
                 storeAddress: '55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand',
                 storeHours: 'Open daily, 10:00 AM–9:00 PM', directions: 'Get directions', chatUs: 'Message our store',
@@ -1838,6 +1888,7 @@
                 footerAddress: '55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand',
                 footerContactHeading: 'Contact the store',
                 footerFacebook: 'Facebook Page',
+                footerLine: 'LINE Official / Chat',
                 footerMap: 'Store Location / Google Maps',
                 footerHours: 'Open daily, 10:00 AM–9:00 PM • 2nd Floor, e-center Zone, in front of True Shop',
                 footerTagline: 'Central Chonburi, 2nd Floor • Phones, finance-provider installments and complete repair services',
@@ -1859,7 +1910,7 @@
                 aiAnswerLocation: 'Channel M, 2nd Floor, e-center Zone, in front of True Shop, Central Chonburi. Address: 55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand. Open daily, 10:00 AM–9:00 PM.',
                 aiAnswerAccount: 'We can assess Apple ID, iCloud and Gmail account access issues after verifying ownership. Please do not share passwords or verification codes in chat; bring relevant proof of ownership to the store.',
                 aiLabel: 'Ask AI Assistant', chatInstallment: 'Chat about installments and eligibility',
-                chatRepairQuote: 'Chat with a technician',
+                chatRepairQuote: 'Chat with a technician', chatOnLine: 'Chat on LINE',
                 heroTitlePrimary: 'Buy, sell, trade in or finance a phone',
                 heroTitleSecondary: 'Complete mobile repairs in Chonburi',
                 heroInstallment: 'Installment via finance with one national ID; no credit card required',
