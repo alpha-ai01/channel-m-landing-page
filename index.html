@@ -32,17 +32,18 @@
       "@id": "https://alpha-ai01.github.io/channel-m-landing-page/#store",
       "name": "Channel M",
       "url": "https://alpha-ai01.github.io/channel-m-landing-page/",
-      "telephone": ["+66-86-577-5555", "+66-64-993-4554"],
+      "telephone": ["+66-86-577-5555", "+66-64-993-5445"],
       "priceRange": "$$",
-      "description": "ร้านมือถือ Channel M ชั้น 2 เซ็นทรัลชลบุรี ซื้อ ขาย เทิร์น ผ่อนผ่านไฟแนนซ์ และซ่อม iPhone, iPad, Android ครบวงจร ตรวจเช็กและประเมินราคาฟรี แจ้งราคาและเกรดอะไหล่ก่อนซ่อม รับประกันงานซ่อม 1 เดือน และงานเปลี่ยนแบตเตอรี่ 1 ปี",
+      "description": "Channel M ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี ซื้อ ขาย เทิร์น ผ่อนผ่านไฟแนนซ์ และซ่อม iPhone, iPad, Android ครบวงจร",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "ชั้น 2 เซ็นทรัลชลบุรี (Central Chonburi)",
+        "streetAddress": "55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด",
         "addressLocality": "เมืองชลบุรี",
         "addressRegion": "ชลบุรี",
         "postalCode": "20000",
         "addressCountry": "TH"
       },
+      "hasMap": "https://share.google/LpzQkxGI5LINBqWep",
       "openingHoursSpecification": [{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -185,6 +186,9 @@
         *, *::before, *::after {
             box-sizing: border-box;
         }
+        html {
+            font-size: 15px;
+        }
         html, body {
             max-width: 100%;
             overflow-x: hidden;
@@ -314,7 +318,7 @@
         .fb-link:hover, .primary-action:hover { background-image: linear-gradient(to right, #155e75, #1e40af) !important; }
         #ai-toggle { background-color: #1e293b !important; color: #e2e8f0 !important; }
         #ai-toggle:hover { background-color: #243147 !important; }
-        #contact, [aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ"] { background-color: var(--layer-bg) !important; }
+        #contact, #model-strip { background-color: var(--layer-bg) !important; }
         input[type=range]::-webkit-slider-thumb { border-color: var(--page-bg); }
         input[type=range]::-webkit-slider-runnable-track { background: var(--card-raised); }
         #mobile-menu { background: rgba(17, 24, 39, .97); border-color: var(--border-color); }
@@ -416,6 +420,23 @@
             color: var(--heading-color);
         }
         #ai-chat-panel .ai-copy-question:disabled { cursor: not-allowed; opacity: .5; }
+        #site-footer .footer-contact { min-width: 0; overflow-wrap: anywhere; }
+        #site-footer .footer-phone-link { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+        #site-footer .footer-copy-phone { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; }
+        #site-footer .footer-action { min-width: 0; overflow-wrap: anywhere; }
+        .labs-card-footer {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .35rem 1rem;
+            font-size: .7rem;
+            line-height: 1.4;
+        }
+        .labs-card-footer > span { min-width: 0; overflow-wrap: anywhere; }
+        @media (min-width: 768px) and (max-width: 1650px) {
+            .labs-card-footer { padding-right: 10.5rem; }
+        }
         #board-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
         #board-modal[hidden], #ai-chat-panel[hidden] { display: none !important; }
         .board-fallback {
@@ -446,9 +467,9 @@
         .glass-nav .lang-btn { padding: .35rem .55rem; }
         .glass-nav .fb-link { padding: .55rem .8rem; font-size: .8rem; }
         body > section:first-of-type { padding-top: 6.75rem; padding-bottom: 3.5rem; }
-        body > section:first-of-type h1 { font-size: clamp(1.7rem, 4.5vw, 3rem) !important; line-height: 1.18 !important; margin-bottom: 1rem; }
+        body > section:first-of-type h1 { font-size: clamp(1.55rem, 4vw, 2.65rem) !important; line-height: 1.18 !important; margin-bottom: .9rem; }
         body > section:first-of-type h1 br { display: none; }
-        body > section:first-of-type p { font-size: clamp(.9rem, 1.4vw, 1.05rem) !important; line-height: 1.7; margin-bottom: 1.25rem; }
+        body > section:first-of-type p { font-size: clamp(.85rem, 1.3vw, .98rem) !important; line-height: 1.65; margin-bottom: 1.1rem; }
         body > section:first-of-type .grid.lg\:grid-cols-12 { gap: 2rem; }
         #labs-card { padding: 1.25rem; }
         #labs-card .space-y-4 { gap: .65rem; }
@@ -505,13 +526,14 @@
         @media (max-width: 767px) {
             section[id], #faq, #contact { padding-block: 2.75rem; }
             body > section:first-of-type { padding-top: 6rem; padding-bottom: 2.5rem; }
-            body > section:first-of-type h1 { font-size: clamp(1.65rem, 7vw, 2.2rem) !important; }
+            body > section:first-of-type h1 { font-size: clamp(1.4rem, 6vw, 1.9rem) !important; }
             body > section:first-of-type .grid.lg\:grid-cols-12 { gap: 1.5rem; }
             #labs-card { padding: 1rem; }
             #labs-card .space-y-4 > div { align-items: flex-start; }
             #labs-card .space-y-4 > div > span { flex: 0 0 auto; padding-inline: .45rem; font-size: .65rem; }
             .installment-result { align-items: stretch; }
             #location .lg\:col-span-6 { padding: 1.25rem; }
+            .labs-card-footer { display: grid; justify-content: start; gap: .25rem; font-size: .66rem; }
             #ai-widget { right: .5rem; }
             #ai-chat-panel { height: min(58vh, 410px); width: min(340px, calc(100vw - 1rem)); }
         }
@@ -535,8 +557,8 @@
                         <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white flex items-center gap-1.5">
                             Channel <span class="text-cyan-400">M</span>
                         </span>
-                        <span class="text-[11px] font-medium text-cyan-300/90 bg-cyan-950/80 border border-cyan-500/30 px-2 py-0.5 rounded-full w-fit">
-                            <i class="fa-solid fa-location-dot text-[9px] mr-1"></i>เซ็นทรัลชลบุรี ชั้น 2
+                        <span class="text-[10px] font-medium text-cyan-300/90 bg-cyan-950/80 border border-cyan-500/30 px-2 py-0.5 rounded-full w-fit">
+                            <i class="fa-solid fa-location-dot text-[9px] mr-1"></i><span data-i18n="navLocationBadge">เซ็นทรัลชลบุรี ชั้น 2</span>
                         </span>
                     </div>
                 </a>
@@ -562,9 +584,9 @@
                     </div>
                     <a class="fb-link hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-bolt"></i>
-                        <span>เช็กสิทธิ์ / ประเมินซ่อม</span>
+                        <span data-i18n="navTopCta">เช็กสิทธิ์ / ประเมินซ่อม</span>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400 focus:outline-none">
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" data-i18n-aria-label="mobileMenuOpen" data-th-aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400 focus:outline-none">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
@@ -634,11 +656,11 @@
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                         <a class="fb-link w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 min-h-[48px]" target="_blank" rel="noopener noreferrer">
                             <i class="fa-regular fa-id-card text-lg"></i>
-                            <span>เช็กสิทธิ์ผ่อน / สอบถามราคา</span>
+                            <span data-i18n="heroPrimaryCta">เช็กสิทธิ์ผ่อน / สอบถามราคา</span>
                         </a>
                         <a href="#repair-quote" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-panel hover:border-cyan-400/60 text-white font-semibold text-base flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5 min-h-[48px]">
                             <i class="fa-solid fa-microchip text-cyan-400"></i>
-                            <span>ประเมินค่าซ่อมด่วน</span>
+                            <span data-i18n="heroSecondaryCta">ประเมินค่าซ่อมด่วน</span>
                         </a>
                     </div>
 
@@ -683,10 +705,10 @@
                                         <i class="fa-solid fa-mobile-screen-button"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white">จำหน่าย & ผ่อนมือถือทุกรุ่น</div>
-                                        <div class="text-xs text-slate-400">ใช้บัตรประชาชนใบเดียว ผ่อนผ่านไฟแนนซ์</div>
+                                        <div class="text-sm font-semibold text-white" data-i18n="labsInstallmentTitle">จำหน่าย & ผ่อนมือถือทุกรุ่น</div>
+                                        <div class="text-xs text-slate-400" data-i18n="labsInstallmentText">ใช้บัตรประชาชนใบเดียว ผ่อนผ่านไฟแนนซ์</div>
                                     </div>
-                                    <span class="text-xs font-medium text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/30">พร้อมบริการ</span>
+                                    <span class="text-xs font-medium text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/30" data-i18n="labsAvailable">พร้อมบริการ</span>
                                 </div>
 
                                 <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-4">
@@ -694,10 +716,10 @@
                                         <i class="fa-solid fa-microchip"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white">เปลี่ยนจอ OLED / แบตเตอรี่ / ซ่อมบอร์ด</div>
-                                        <div class="text-xs text-slate-400">iPhone • iPad • Samsung • Android</div>
+                                        <div class="text-sm font-semibold text-white" data-i18n="labsRepairTitle">เปลี่ยนจอ OLED / แบตเตอรี่ / ซ่อมบอร์ด</div>
+                                        <div class="text-xs text-slate-400" data-i18n="labsRepairText">iPhone • iPad • Samsung • Android</div>
                                     </div>
-                                    <span class="text-xs font-medium text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-lg border border-cyan-500/30">รอรับได้</span>
+                                    <span class="text-xs font-medium text-cyan-400 bg-cyan-950/80 px-2.5 py-1 rounded-lg border border-cyan-500/30" data-i18n="labsSameDay">รอรับได้</span>
                                 </div>
 
                                 <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center gap-4">
@@ -705,16 +727,16 @@
                                         <i class="fa-solid fa-key"></i>
                                     </div>
                                     <div class="flex-1 min-w-0">
-                                        <div class="text-sm font-semibold text-white">กู้คืน Apple ID / iCloud / Gmail</div>
-                                        <div class="text-xs text-slate-400">ย้ายข้อมูล แก้เครื่องค้าง ปลดล็อกระบบ</div>
+                                        <div class="text-sm font-semibold text-white" data-i18n="labsAccountTitle">กู้คืน Apple ID / iCloud / Gmail</div>
+                                        <div class="text-xs text-slate-400" data-i18n="labsAccountText">ย้ายข้อมูล แก้เครื่องค้าง ปลดล็อกระบบ</div>
                                     </div>
-                                    <span class="text-xs font-medium text-sky-400 bg-sky-950/80 px-2.5 py-1 rounded-lg border border-sky-500/30">เชี่ยวชาญ</span>
+                                    <span class="text-xs font-medium text-sky-400 bg-sky-950/80 px-2.5 py-1 rounded-lg border border-sky-500/30" data-i18n="labsSpecialist">เชี่ยวชาญ</span>
                                 </div>
                             </div>
 
-                            <div class="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                                <span><i class="fa-regular fa-clock text-cyan-400 mr-1.5"></i>เปิดทุกวัน 10:00 - 21:00 น.</span>
-                                <span class="text-white font-medium">ชั้น 2 เซ็นทรัลชลบุรี</span>
+                            <div class="labs-card-footer mt-6 pt-5 border-t border-slate-800 text-xs text-slate-400">
+                                <span><i class="fa-regular fa-clock text-cyan-400 mr-1.5"></i><span data-i18n="labsHours">เปิดทุกวัน 10:00 - 21:00 น.</span></span>
+                                <span class="text-white font-medium" data-i18n="labsLocation">ชั้น 2 เซ็นทรัลชลบุรี</span>
                             </div>
                         </div>
                     </div>
@@ -724,7 +746,7 @@
     </section>
 
     <!-- Popular models supported for sale, installment and repair -->
-    <div id="model-strip" class="border-y border-slate-200 bg-white py-4" aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ">
+    <div id="model-strip" class="border-y border-slate-200 bg-white py-4" aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ" data-i18n-aria-label="popularModelsLabel" data-th-aria-label="รุ่นมือถือยอดนิยมที่ให้บริการ">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p class="mb-3 text-center text-xs font-bold uppercase tracking-wider text-sky-700">รับซื้อ ขาย เทิร์น ผ่อน และซ่อม</p>
             <div class="flex flex-wrap justify-center gap-2 text-sm font-semibold text-slate-700">
@@ -1286,7 +1308,7 @@
                 </details>
                 <details class="group rounded-2xl border border-slate-200 bg-white px-5 shadow-sm">
                     <summary class="cursor-pointer list-none py-5 pr-8 font-bold text-slate-900 marker:hidden" data-i18n="faqQ5">Channel M อยู่ที่ไหนและเปิดกี่โมง</summary>
-                    <p class="pb-5 text-sm leading-relaxed text-slate-600" data-i18n="faqA5">ร้าน Channel M อยู่ชั้น 2 เซ็นทรัลชลบุรี เปิดให้บริการทุกวัน 10:00–21:00 น. ให้บริการลูกค้าเมืองชลบุรี บางแสน อ่างศิลา และพื้นที่ใกล้เคียง โทร 086-577-5555 หรือ 064-993-4554</p>
+                    <p class="pb-5 text-sm leading-relaxed text-slate-600" data-i18n="faqA5">ร้าน Channel M อยู่ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี เปิดทุกวัน 10:00–21:00 น. โทร 086-577-5555 หรือ 064-993-5445</p>
                 </details>
             </div>
         </div>
@@ -1312,16 +1334,17 @@
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-xl text-indigo-700"><i class="fa-solid fa-screwdriver-wrench"></i></div>
                     <h3 class="mb-2 text-lg font-bold text-slate-900" data-i18n="repairContact">ติดต่อฝ่ายซ่อม & กู้ข้อมูล</h3>
                     <p class="mb-5 text-sm text-slate-600" data-i18n="repairDesc">ปรึกษาช่าง ประเมินอาการ และนัดหมายเข้ารับบริการ</p>
-                    <a href="tel:0649934554" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">064-993-4554 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
-                    <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="064-993-4554"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
+                    <a href="tel:0649935445" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">064-993-5445 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
+                    <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="064-993-5445"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
                     <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatRepair">แชทปรึกษาช่าง</span></a>
                 </article>
                 <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
                     <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-xl text-emerald-700"><i class="fa-solid fa-location-dot"></i></div>
                     <h3 class="mb-2 text-lg font-bold text-slate-900" data-i18n="storeLocation">พิกัดหน้าร้าน</h3>
-                    <p class="mb-2 text-sm font-semibold text-slate-800" data-i18n="storeDetails">ชั้น 2 เซ็นทรัลชลบุรี</p>
+                    <p class="mb-2 text-sm font-semibold text-slate-800" data-i18n="storeDetails">ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี</p>
+                    <p class="mb-2 text-xs leading-relaxed text-slate-600" data-i18n="storeAddress">55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย)</p>
                     <p class="mb-5 text-sm text-slate-600" data-i18n="storeHours">เปิดทุกวัน 10:00 - 21:00 น.</p>
-                    <a href="https://maps.google.com/?q=Central+Chonburi" target="_blank" rel="noopener noreferrer" class="mb-3 block rounded-xl bg-slate-900 px-4 py-3 text-center font-semibold text-white"><i class="fa-solid fa-map mr-2"></i><span data-i18n="directions">เปิดแผนที่นำทาง</span></a>
+                    <a href="https://share.google/LpzQkxGI5LINBqWep" target="_blank" rel="noopener noreferrer" class="mb-3 block rounded-xl bg-slate-900 px-4 py-3 text-center font-semibold text-white"><i class="fa-solid fa-map mr-2"></i><span data-i18n="directions">เปิดแผนที่นำทาง</span></a>
                     <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatUs">ทักแชทร้าน</span></a>
                 </article>
             </div>
@@ -1352,8 +1375,8 @@
                                     </div>
                                     <div>
                                         <h4 class="text-sm font-bold text-white">ที่ตั้งร้าน</h4>
-                                        <p class="text-sm text-slate-300 mt-0.5">ร้าน Channel M ชั้น 2 ศูนย์การค้าเซ็นทรัลชลบุรี (Central Chonburi 2nd Floor)</p>
-                                        <p class="text-xs text-slate-400 mt-0.5">เลขที่ 55/88-89 หมู่ 1 ถ.สุขุมวิท ต.เสม็ด อ.เมืองชลบุรี จ.ชลบุรี 20000</p>
+                                        <p class="text-sm text-slate-300 mt-0.5" data-i18n="storeDetails">ร้าน Channel M ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี</p>
+                                        <p class="text-xs text-slate-400 mt-0.5 break-words" data-i18n="storeAddress">55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย)</p>
                                     </div>
                                 </div>
 
@@ -1380,7 +1403,7 @@
                         </div>
 
                         <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row gap-3">
-                            <a href="https://maps.google.com/?q=Central+Chonburi" target="_blank" rel="noopener noreferrer" class="primary-action flex-1 py-3.5 px-5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <a href="https://share.google/LpzQkxGI5LINBqWep" target="_blank" rel="noopener noreferrer" class="primary-action flex-1 py-3.5 px-5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
                                 <i class="fa-solid fa-diamond-turn-right"></i>
                                 <span>เปิดแผนที่นำทาง (Google Maps)</span>
                             </a>
@@ -1413,7 +1436,7 @@
                                     M
                                 </div>
                                 <div class="text-lg font-bold text-white">Channel M</div>
-                                <div class="text-xs text-cyan-300">เซ็นทรัลชลบุรี ชั้น 2 (โซนมือถือและไอที)</div>
+                                <div class="text-xs text-cyan-300" data-i18n="storeDetails">ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี</div>
                             </div>
 
                             <div class="relative z-10 grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-3 border-t border-slate-800">
@@ -1432,7 +1455,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+    <footer id="site-footer" class="border-t border-slate-800/80 bg-slate-950 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-center gap-3">
@@ -1441,22 +1464,49 @@
                     </div>
                     <div>
                         <span class="font-display font-bold text-lg text-white">Channel <span class="text-cyan-400">M</span></span>
-                        <p class="text-xs text-slate-400">เซ็นทรัลชลบุรี ชั้น 2 • ซื้อมือถือ ผ่อนผ่านไฟแนนซ์ และศูนย์ซ่อมครบวงจร</p>
+                        <p class="text-xs text-slate-400" data-i18n="footerTagline">เซ็นทรัลชลบุรี ชั้น 2 • ซื้อมือถือ ผ่อนผ่านไฟแนนซ์ และศูนย์ซ่อมครบวงจร</p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
-                    <a href="#services" class="hover:text-cyan-400 transition-colors">บริการของเรา</a>
-                    <a href="#installment" class="hover:text-cyan-400 transition-colors">คำนวณผ่อนมือถือ</a>
-                    <a href="#repair-quote" class="hover:text-cyan-400 transition-colors">ประเมินค่าซ่อม</a>
-                    <a href="#warranty" class="hover:text-cyan-400 transition-colors">การรับประกัน</a>
-                    <a href="#location" class="hover:text-cyan-400 transition-colors">พิกัดร้าน</a>
+                    <a href="#services" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavServices">บริการของเรา</a>
+                    <a href="#installment" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavInstallment">คำนวณผ่อนมือถือ</a>
+                    <a href="#repair-quote" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavRepair">ประเมินค่าซ่อม</a>
+                    <a href="#warranty" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavWarranty">การรับประกัน</a>
+                    <a href="#location" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavLocation">พิกัดร้าน</a>
                 </div>
             </div>
 
-            <div class="mt-8 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-                <p>© <span id="current-year"></span> Channel M Central Chonburi. All rights reserved.</p>
-                <p>เปิดบริการทุกวัน 10:00 - 21:00 น. • ชั้น 2 เซ็นทรัลชลบุรี</p>
+            <div class="footer-contact mt-8 grid min-w-0 gap-6 border-t border-slate-800 pt-6 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                <div class="min-w-0">
+                    <h3 class="mb-2 font-semibold text-slate-100" data-i18n="footerStoreHeading">ที่ตั้งร้าน</h3>
+                    <p class="mb-2 font-medium text-slate-200" data-i18n="footerStoreName">Channel M ชั้น 2 โซน e-center หน้า Shop True (เซ็นทรัลชลบุรี)</p>
+                    <p class="break-words text-xs leading-relaxed text-slate-400" data-i18n="footerAddress">55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย)</p>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="mb-2 font-semibold text-slate-100" data-i18n="footerContactHeading">ติดต่อร้าน</h3>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <a href="tel:0865775555" class="footer-phone-link rounded-lg py-1 font-medium text-slate-200 hover:text-cyan-400"><i class="fa-solid fa-phone text-cyan-400" aria-hidden="true"></i>086-577-5555</a>
+                        <button type="button" class="copy-phone footer-copy-phone rounded-lg text-slate-400 hover:bg-slate-800 hover:text-cyan-400" data-phone="086-577-5555" data-i18n-aria-label="copyNumberLabel" data-i18n-title="copyNumberLabel" data-th-aria-label="คัดลอกเบอร์ 086-577-5555" data-th-title="คัดลอกเบอร์" aria-label="คัดลอกเบอร์ 086-577-5555" title="คัดลอกเบอร์"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                    </div>
+                    <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <a href="tel:0649935445" class="footer-phone-link rounded-lg py-1 font-medium text-slate-200 hover:text-cyan-400"><i class="fa-solid fa-phone text-cyan-400" aria-hidden="true"></i>064-993-5445</a>
+                        <button type="button" class="copy-phone footer-copy-phone rounded-lg text-slate-400 hover:bg-slate-800 hover:text-cyan-400" data-phone="064-993-5445" data-i18n-aria-label="copyNumberLabel" data-i18n-title="copyNumberLabel" data-th-aria-label="คัดลอกเบอร์ 064-993-5445" data-th-title="คัดลอกเบอร์" aria-label="คัดลอกเบอร์ 064-993-5445" title="คัดลอกเบอร์"><i class="fa-regular fa-copy" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="flex min-w-0 flex-col gap-2">
+                    <a href="https://www.facebook.com/profile.php?id=61596390506237" target="_blank" rel="noopener noreferrer" class="fb-link footer-action inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-center font-semibold text-white hover:bg-blue-700">
+                        <i class="fa-brands fa-facebook" aria-hidden="true"></i><span data-i18n="footerFacebook">Facebook เพจร้าน</span>
+                    </a>
+                    <a href="https://share.google/LpzQkxGI5LINBqWep" target="_blank" rel="noopener noreferrer" class="footer-action inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-center font-semibold text-slate-100 hover:bg-slate-700">
+                        <i class="fa-solid fa-map-location-dot text-cyan-400" aria-hidden="true"></i><span data-i18n="footerMap">ตำแหน่งร้าน / เปิดแผนที่</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-6 flex min-w-0 flex-col items-center justify-between gap-2 border-t border-slate-800 pt-5 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
+                <p>© <span id="current-year"></span> <span data-i18n="footerCopyright">Channel M เซ็นทรัลชลบุรี สงวนลิขสิทธิ์ทุกประการ</span></p>
+                <p data-i18n="footerHours">เปิดบริการทุกวัน 10:00 - 21:00 น. • ชั้น 2 โซน e-center หน้า Shop True</p>
             </div>
         </div>
     </footer>
@@ -1724,8 +1774,10 @@
         }
 
         function copyAddress() {
-            const address = 'ร้าน Channel M ชั้น 2 ศูนย์การค้าเซ็นทรัลชลบุรี (Central Chonburi) เปิดทุกวัน 10:00 - 21:00 น.';
-            copyToClipboard(address, 'คัดลอกพิกัดร้าน Channel M ชั้น 2 เซ็นทรัลชลบุรี เรียบร้อย');
+            const address = currentPageLanguage === 'en'
+                ? 'Channel M, 2nd Floor, e-center Zone (Opposite/In front of True Shop), Central Chonburi; 55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand'
+                : 'Channel M ชั้น 2 โซน e-center หน้า Shop True (เซ็นทรัลชลบุรี); 55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย)';
+            copyToClipboard(address, currentPageLanguage === 'en' ? 'Store address copied.' : 'คัดลอกที่อยู่ร้านเรียบร้อย');
         }
 
         // Initialize Calculator Display
@@ -1735,6 +1787,7 @@
         const PAGE_LANG = {
             en: {
                 faqTitle: 'Frequently asked questions for Chonburi, Bang Saen and Ang Sila',
+                pageTitle: 'Channel M Central Chonburi | Phone sales, finance installments & repairs',
                 faqQ1: 'Where can I get a phone installment in Chonburi, and can I use it right away?',
                 faqA1: 'Apply at Channel M on the 2nd floor of Central Chonburi using one national ID card, with no credit card. Take-home installments are subject to provider approval and terms on the application date.',
                 faqQ2: 'What repair services and warranties do you offer?',
@@ -1744,31 +1797,64 @@
                 faqQ4: 'Can you recover Apple ID, iCloud and Gmail accounts or unlock a device?',
                 faqA4: 'We assess Apple ID, iCloud and Gmail issues, account access locks, device resets and data transfers under ownership verification terms. Prepare relevant evidence and never send passwords through chat.',
                 faqQ5: 'Where is Channel M and what are the opening hours?',
-                faqA5: 'Channel M is on the 2nd floor of Central Chonburi, open daily from 10:00 AM to 9:00 PM. We serve Chonburi City, Bang Saen, Ang Sila and nearby areas. Call 086-577-5555 or 064-993-4554.',
+                faqA5: 'Channel M is on the 2nd floor, e-center Zone, in front of True Shop at Central Chonburi. Open daily from 10:00 AM to 9:00 PM. Call 086-577-5555 or 064-993-5445.',
                 navBoard: 'Store stories', language: 'Language', theme: 'Theme', boardTitle: 'Customer reviews, activities & repair showcase',
+                navLocationBadge: 'Central Chonburi, 2nd Fl.',
+                navTopCta: 'Check Eligibility / Estimate',
+                mobileMenuOpen: 'Open menu',
+                popularModelsLabel: 'Popular phone models available for service',
+                heroPrimaryCta: 'Check Finance / Inquire',
+                heroSecondaryCta: 'Get a repair estimate',
+                labsInstallmentTitle: 'Phone sales • Installment via finance',
+                labsInstallmentText: 'One national ID • No credit card required',
+                labsAvailable: 'Available',
+                labsRepairTitle: 'Screen, battery & board repairs',
+                labsRepairText: 'iPhone • iPad • Samsung • Android',
+                labsSameDay: 'Same-day service',
+                labsAccountTitle: 'Apple ID / iCloud / Gmail recovery',
+                labsAccountText: 'Data transfer • Frozen devices • System unlock',
+                labsSpecialist: 'Specialist support',
+                labsHours: 'Open daily, 10:00 AM–9:00 PM',
+                labsLocation: '2nd floor, Central Chonburi',
                 boardIntro: 'See our latest phone handovers, repair work and store activities.',
                 boardError: 'The activity board could not be loaded. Please try again later.',
                 contactTitle: 'Contact us your way', salesContact: 'Sales & phone installments',
                 salesDesc: 'Ask about devices, prices and installment options.', repairContact: 'Repairs & data recovery',
                 repairDesc: 'Talk to a technician, describe an issue or book a service.',
                 copyNumber: 'Copy number', chatSales: 'Chat with sales', chatRepair: 'Chat with a technician',
-                storeLocation: 'Visit our store', storeDetails: '2nd floor, Central Chonburi',
+                storeLocation: 'Visit our store', storeDetails: 'Channel M, 2nd Floor, e-center Zone (Opposite/In front of True Shop), Central Chonburi',
+                storeAddress: '55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand',
                 storeHours: 'Open daily, 10:00 AM–9:00 PM', directions: 'Get directions', chatUs: 'Message our store',
+                footerStoreHeading: 'Store location',
+                footerStoreName: 'Channel M, 2nd Floor, e-center Zone (Opposite/In front of True Shop), Central Chonburi',
+                footerAddress: '55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand',
+                footerContactHeading: 'Contact the store',
+                footerFacebook: 'Facebook Page',
+                footerMap: 'Store Location / Google Maps',
+                footerHours: 'Open daily, 10:00 AM–9:00 PM • 2nd Floor, e-center Zone, in front of True Shop',
+                footerTagline: 'Central Chonburi, 2nd Floor • Phones, finance-provider installments and complete repair services',
+                footerNavServices: 'Our services',
+                footerNavInstallment: 'Installment calculator',
+                footerNavRepair: 'Repair estimate',
+                footerNavWarranty: 'Warranty',
+                footerNavLocation: 'Store location',
+                footerCopyright: 'Channel M Central Chonburi. All rights reserved.',
+                copyNumberLabel: 'Copy phone number',
                 callUs: 'Call us', aiTitle: 'AI Assistant • TechSmartFix AI', aiPowered: 'Quick guidance for Channel M customers',
                 aiWelcome: 'Hello! Choose a topic to get started.',
                 aiQuestionInstallment: 'Ask about installments', aiQuestionRepair: 'Get a repair estimate',
                 aiQuestionLocation: 'Store location: 2nd floor, Central Chonburi', aiQuestionAccount: 'Account recovery',
                 aiCopyQuestion: 'Copy question', aiCopySuccess: 'Question copied. Paste it into the full chat.',
                 aiFull: 'Open full chat (TechSmartFix AI)',
-                aiAnswerInstallment: 'Phone installments are offered through finance providers. Bring one original national ID; no credit card is required. Approval and terms depend on the finance provider and application date. Call 086-577-5555 or 064-993-4554 to ask about a device.',
-                aiAnswerRepair: 'Diagnosis and estimates are free, and we confirm the price before repair. Send the device model, symptoms and (if possible) a photo to the store for an initial estimate. Call 086-577-5555 or 064-993-4554.',
-                aiAnswerLocation: 'Channel M is on the 2nd floor of Central Chonburi, 55/88-89 Sukhumvit Road, Samet, Mueang Chonburi, open daily from 10:00 AM to 9:00 PM.',
+                aiAnswerInstallment: 'Installment via finance is available with one original national ID; no credit card is required. Approval and terms depend on the provider and application date. Call 086-577-5555 or 064-993-5445 to ask about a device.',
+                aiAnswerRepair: 'Diagnosis and estimates are free, and we confirm the price before repair. Send the device model, symptoms and (if possible) a photo to the store for an initial estimate. Call 086-577-5555 or 064-993-5445.',
+                aiAnswerLocation: 'Channel M, 2nd Floor, e-center Zone, in front of True Shop, Central Chonburi. Address: 55/88-89 Moo 1, Sukhumvit Rd., Samet, Mueang Chonburi, Chonburi 20000, Thailand. Open daily, 10:00 AM–9:00 PM.',
                 aiAnswerAccount: 'We can assess Apple ID, iCloud and Gmail account access issues after verifying ownership. Please do not share passwords or verification codes in chat; bring relevant proof of ownership to the store.',
                 aiLabel: 'Ask AI Assistant', chatInstallment: 'Chat about installments and eligibility',
                 chatRepairQuote: 'Chat with a technician',
                 heroTitlePrimary: 'Buy, sell, trade in or finance a phone',
                 heroTitleSecondary: 'Complete mobile repairs in Chonburi',
-                heroInstallment: 'Finance options with one national ID; no credit card required',
+                heroInstallment: 'Installment via finance with one national ID; no credit card required',
                 heroRepair: 'iPhone, iPad and Android repairs with a free diagnosis',
                 servicesTitle: 'Complete iOS and Android mobile services',
                 servicesIntro: 'Buy, sell, trade in, finance or repair your phone at Channel M, 2nd floor, Central Chonburi.',
@@ -1879,7 +1965,7 @@
                 'ระยะเวลาผ่อนชำระ (เดือน)': 'Installment term (months)',
                 'ยอดผ่อนชำระต่อเดือนโดยประมาณ': 'Estimated monthly payment',
                 'เงินดาวน์ประมาณ': 'Estimated down payment', 'คัดลอกยอดเช็กสิทธิ์': 'Copy installment details',
-                'ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)': 'Finance-provider installments (one national ID)',
+                'ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)': 'Installment via finance (one national ID)',
                 'คำนวณค่างวดผ่อนมือถือเบื้องต้น': 'Estimate your monthly phone payment',
                 'วางแผนการผ่อนชำระง่ายๆ เพียงเลือกราคาเครื่องที่ต้องการและจำนวนเดือนที่สะดวก ผ่อนมือถือด้วยบัตรประชาชน อนุมัติไว ผ่อนผ่านไฟแนนซ์ได้ที่หน้าร้าน Channel M ชั้น 2 เซ็นทรัลชลบุรี': 'Estimate a payment by choosing a device price and term. Finance-provider approval and final terms are confirmed in store.',
                 'เตรียมบัตรประชาชนตัวจริงใบเดียว': 'Bring your original national ID',
@@ -1931,17 +2017,31 @@
                 'เอกสารสำหรับผ่อนมือถือ': 'Installment document',
                 'เปิดแผนที่นำทาง (Google Maps)': 'Open directions (Google Maps)',
                 'คัดลอกพิกัดร้าน': 'Copy store location',
+                'รับซื้อ ขาย เทิร์น ผ่อน และซ่อม': 'Buy • Sell • Trade in • Installment via finance • Repair',
+                'ซื้อมือถือชลบุรี ขายเทิร์น และผ่อนผ่านไฟแนนซ์': 'Buy phones in Chonburi, trade in & Installment via finance',
+                'จำหน่าย รับซื้อขายเทิร์นมือถือและไอแพดมือสองสภาพนางฟ้า พร้อมผ่อนมือถือชลบุรี ผ่อนไอโฟนชลบุรี ผ่อนไอแพดชลบุรี และผ่อนซัมซุงชลบุรี ผ่านไฟแนนซ์ ผ่อนไปใช้ไปด้วยบัตรประชาชนใบเดียว ไม่ใช้บัตรเครดิต': 'Buy, sell or trade new and carefully selected pre-owned phones and iPads. Installment via finance with one national ID; no credit card required.',
+                'ผ่อนใช้บัตรประชาชนใบเดียว ไม่ใช้บัตรเครดิต ผ่อนผ่านไฟแนนซ์ อนุมัติไวตามเงื่อนไข': 'Installment via finance with one national ID, no credit card; approval is subject to terms.',
+                'แก้ซอฟต์แวร์ แก้ Apple ID iCloud Gmail': 'Software support • Apple ID • iCloud • Gmail',
+                'ลืมรหัสผ่าน เข้าบัญชีไม่ได้ เครื่องค้างโลโก้ หรือปลดล็อกการเข้าใช้งานเครื่อง ให้ทีมงานช่วยแก้ปัญหา Apple ID, iCloud, Gmail และล้างเครื่องย้ายข้อมูลได้ตามหลักเกณฑ์ความปลอดภัย': 'Get help with forgotten passwords, account access, startup issues, Apple ID, iCloud, Gmail, device resets and data transfers, subject to ownership checks.',
+                '• ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)': '• Installment via finance (one national ID)',
+                '/ เดือน': '/ month',
+                'เดินทางสะดวก จอดรถสบาย ภายในศูนย์การค้าเซ็นทรัลชลบุรี พร้อมให้คำปรึกษาเรื่องผ่อนมือถือและตรวจเช็กเครื่องฟรีทุกวัน': 'Easy to reach with convenient parking inside Central Chonburi. Ask about installments and get a free device check every day.',
+                'เปิดให้บริการทุกวัน เวลา 10:00 - 21:00 น.': 'Open daily, 10:00 AM–9:00 PM',
+                'บัตรประชาชนตัวจริงใบเดียว (ผ่อนผ่านไฟแนนซ์ อนุมัติไว)': 'One original national ID (Installment via finance, subject to approval)',
+                'อาคารจอดรถชั้น 2 เชื่อมเข้าห้างสะดวก': 'Level 2 parking connects directly to the mall',
+                'ขึ้นบันไดเลื่อนโซนพลาซ่า ชั้น 2': 'Take the escalator to level 2 in the Plaza zone',
                 '© ': '© '
             }
         };
         const AI_CHAT_TOPICS = {
-            installment: { question: 'aiQuestionInstallment', answer: 'aiAnswerInstallment', thAnswer: 'ร้านมีบริการผ่อนมือถือผ่านไฟแนนซ์ ใช้บัตรประชาชนตัวจริง 1 ใบและไม่ใช้บัตรเครดิต การอนุมัติและเงื่อนไขขึ้นอยู่กับไฟแนนซ์และวันที่สมัคร สอบถามรุ่นที่สนใจได้ที่ 086-577-5555 หรือ 064-993-4554' },
-            repair: { question: 'aiQuestionRepair', answer: 'aiAnswerRepair', thAnswer: 'ตรวจเช็กอาการและประเมินราคาฟรี พร้อมแจ้งราคาก่อนเริ่มซ่อม ส่งรุ่นมือถือ อาการ และรูปถ่าย (ถ้ามี) เพื่อสอบถามเบื้องต้นได้ โทร 086-577-5555 หรือ 064-993-4554' },
-            location: { question: 'aiQuestionLocation', answer: 'aiAnswerLocation', thAnswer: 'ร้าน Channel M อยู่ชั้น 2 เซ็นทรัลชลบุรี เลขที่ 55/88-89 ถ.สุขุมวิท ต.เสม็ด อ.เมืองชลบุรี เปิดทุกวัน 10:00–21:00 น.' },
+            installment: { question: 'aiQuestionInstallment', answer: 'aiAnswerInstallment', thAnswer: 'ร้านมีบริการผ่อนมือถือผ่านไฟแนนซ์ ใช้บัตรประชาชนตัวจริง 1 ใบและไม่ใช้บัตรเครดิต การอนุมัติและเงื่อนไขขึ้นอยู่กับไฟแนนซ์และวันที่สมัคร สอบถามรุ่นที่สนใจได้ที่ 086-577-5555 หรือ 064-993-5445' },
+            repair: { question: 'aiQuestionRepair', answer: 'aiAnswerRepair', thAnswer: 'ตรวจเช็กอาการและประเมินราคาฟรี พร้อมแจ้งราคาก่อนเริ่มซ่อม ส่งรุ่นมือถือ อาการ และรูปถ่าย (ถ้ามี) เพื่อสอบถามเบื้องต้นได้ โทร 086-577-5555 หรือ 064-993-5445' },
+            location: { question: 'aiQuestionLocation', answer: 'aiAnswerLocation', thAnswer: 'ร้าน Channel M ชั้น 2 โซน e-center หน้า Shop True (เซ็นทรัลชลบุรี) ที่อยู่ 55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย) เปิดทุกวัน 10:00–21:00 น.' },
             account: { question: 'aiQuestionAccount', answer: 'aiAnswerAccount', thAnswer: 'ร้านช่วยตรวจสอบปัญหาการเข้าใช้ Apple ID, iCloud และ Gmail โดยต้องยืนยันความเป็นเจ้าของบัญชีหรืออุปกรณ์ กรุณาอย่าส่งรหัสผ่านหรือรหัสยืนยันทางแชท และเตรียมหลักฐานที่เกี่ยวข้องมาให้ช่างตรวจสอบ' }
         };
         const LANG_TEXTS = new WeakMap();
         let currentPageLanguage = 'th';
+        const PAGE_TITLE_TH = document.title;
         const FACEBOOK_PAGE = atob('aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3Byb2ZpbGUucGhwP2lkPTYxNTk2MzkwNTA2MjM3');
         const boardCategories = [
             { id: 'all', th: 'ทั้งหมด', en: 'All' },
@@ -1958,6 +2058,7 @@
         function setLanguage(language) {
             currentPageLanguage = language === 'en' ? 'en' : 'th';
             document.documentElement.lang = currentPageLanguage;
+            document.title = currentPageLanguage === 'en' ? PAGE_LANG.en.pageTitle : PAGE_TITLE_TH;
             const aiMinimize = document.getElementById('ai-minimize');
             const aiClose = document.getElementById('ai-close');
             aiMinimize.setAttribute('aria-label', currentPageLanguage === 'en' ? 'Minimize AI chat' : 'ย่อหน้าต่างแชท');
@@ -1980,6 +2081,12 @@
                 const key = element.dataset.i18nPlaceholder;
                 if (PAGE_LANG.en[key]) element.placeholder = currentPageLanguage === 'en' ? PAGE_LANG.en[key] : element.dataset.thPlaceholder || element.placeholder;
                 if (!element.dataset.thPlaceholder) element.dataset.thPlaceholder = element.placeholder;
+            });
+            document.querySelectorAll('[data-i18n-aria-label], [data-i18n-title]').forEach(element => {
+                const ariaKey = element.dataset.i18nAriaLabel;
+                const titleKey = element.dataset.i18nTitle;
+                if (ariaKey && PAGE_LANG.en[ariaKey]) element.setAttribute('aria-label', currentPageLanguage === 'en' ? PAGE_LANG.en[ariaKey] : element.dataset.thAriaLabel);
+                if (titleKey && PAGE_LANG.en[titleKey]) element.setAttribute('title', currentPageLanguage === 'en' ? PAGE_LANG.en[titleKey] : element.dataset.thTitle);
             });
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
             let node;
