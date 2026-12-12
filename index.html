@@ -386,6 +386,36 @@
         html[data-theme="light"] .glow-text { text-shadow: none; }
         html[data-theme="light"] .mobile-link:hover, html[data-theme="light"] .service-tab:hover { color: var(--accent-color); }
         #location .lg\:col-span-6.bg-slate-950\/90 { background-color: var(--layer-bg) !important; }
+        .location-wayfinding-card {
+            background-color: var(--card-raised);
+            border-color: var(--border-color);
+            color: var(--muted-color);
+        }
+        #ai-chat-panel {
+            display: flex;
+            flex-direction: column;
+            height: min(445px, 68vh);
+            background-color: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--text-color);
+        }
+        #ai-chat-panel .ai-chat-header { background-color: var(--layer-bg); color: var(--heading-color); }
+        #ai-chat-panel .ai-chat-header p:last-child { color: var(--muted-color); }
+        #ai-chat-panel .ai-chat-content { min-height: 0; }
+        #ai-chat-panel .ai-chat-message { background-color: var(--card-raised); color: var(--text-color); }
+        #ai-chat-panel .ai-chat-question {
+            border: 1px solid var(--border-color);
+            background-color: var(--card-raised);
+            color: var(--heading-color);
+        }
+        #ai-chat-panel .ai-chat-question:hover { border-color: var(--accent-color); }
+        #ai-chat-panel .ai-chat-footer { border-color: var(--border-color); }
+        #ai-chat-panel .ai-copy-question {
+            border: 1px solid var(--border-color);
+            background-color: var(--card-raised);
+            color: var(--heading-color);
+        }
+        #ai-chat-panel .ai-copy-question:disabled { cursor: not-allowed; opacity: .5; }
         #board-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
         #board-modal[hidden], #ai-chat-panel[hidden] { display: none !important; }
         .board-fallback {
@@ -468,7 +498,7 @@
         #location .lg\:col-span-6 { padding: 1.5rem; }
         #location .lg\:col-span-6 .space-y-5 { gap: 1rem; }
         #location .lg\:col-span-6 .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
-        #ai-chat-panel { height: min(410px, 58vh); width: min(330px, calc(100vw - 1.5rem)); border-radius: 1.25rem; }
+        #ai-chat-panel { height: min(430px, 62vh); width: min(340px, calc(100vw - 1.5rem)); border-radius: 1.25rem; }
         #ai-toggle { padding: .65rem .85rem; font-size: .875rem; }
         #ai-widget { max-width: calc(100vw - 1.5rem); }
 
@@ -483,7 +513,7 @@
             .installment-result { align-items: stretch; }
             #location .lg\:col-span-6 { padding: 1.25rem; }
             #ai-widget { right: .5rem; }
-            #ai-chat-panel { height: min(55vh, 390px); width: min(330px, calc(100vw - 1rem)); }
+            #ai-chat-panel { height: min(58vh, 410px); width: min(340px, calc(100vw - 1rem)); }
         }
     </style>
 </head>
@@ -1387,10 +1417,10 @@
                             </div>
 
                             <div class="relative z-10 grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-3 border-t border-slate-800">
-                                <div class="bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800">
+                                <div class="location-wayfinding-card px-3 py-2 rounded-lg border">
                                     <i class="fa-solid fa-car text-cyan-400 mr-1"></i> อาคารจอดรถชั้น 2 เชื่อมเข้าห้างสะดวก
                                 </div>
-                                <div class="bg-slate-950/80 px-3 py-2 rounded-lg border border-slate-800">
+                                <div class="location-wayfinding-card px-3 py-2 rounded-lg border">
                                     <i class="fa-solid fa-elevator text-cyan-400 mr-1"></i> ขึ้นบันไดเลื่อนโซนพลาซ่า ชั้น 2
                                 </div>
                             </div>
@@ -1441,18 +1471,27 @@
 
     <!-- AI assistant -->
     <div id="ai-widget" class="fixed bottom-6 right-5 z-[60]">
-        <section id="ai-chat-panel" class="mb-3 h-[min(480px,70vh)] w-[min(350px,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl" hidden aria-label="TechSmartFix AI chat">
-            <div class="flex items-center justify-between bg-slate-900 px-4 py-3 text-white">
-                <div><p class="font-semibold" data-i18n="aiTitle">ผู้ช่วย AI</p><p class="text-xs text-slate-300" data-i18n="aiPowered">เชื่อมต่อ TechSmartFix AI</p></div>
+        <section id="ai-chat-panel" class="mb-3 overflow-hidden rounded-3xl border shadow-2xl" hidden aria-label="TechSmartFix AI chat">
+            <div class="ai-chat-header flex shrink-0 items-center justify-between px-4 py-3">
+                <div><p class="font-semibold" data-i18n="aiTitle">ผู้ช่วย AI • TechSmartFix AI</p><p class="text-xs" data-i18n="aiPowered">คำแนะนำเบื้องต้นสำหรับลูกค้า Channel M</p></div>
                 <div class="flex items-center gap-1">
                     <button id="ai-minimize" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ย่อหน้าต่างแชท" title="ย่อหน้าต่างแชท"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
                     <button id="ai-close" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ปิดหน้าต่างแชท" title="ปิดหน้าต่างแชท"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
             </div>
-            <iframe title="TechSmartFix AI Assistant" src="https://www.techsmartfix-it.org" class="h-[calc(100%-7rem)] w-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            <div class="flex items-center justify-between gap-2 border-t border-slate-200 px-3 py-2">
-                <span class="text-xs text-slate-600" data-i18n="aiEmbedHint">หากแชทไม่แสดง เปิดหน้าต่างเต็มได้</span>
-                <a href="https://www.techsmartfix-it.org" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950" data-i18n="aiFull">เปิดแชทเต็มจอ</a>
+            <div class="ai-chat-content flex-1 overflow-y-auto p-3">
+                <p class="ai-chat-message mb-3 rounded-xl px-3 py-2 text-xs leading-relaxed" data-i18n="aiWelcome">สวัสดีค่ะ เลือกหัวข้อที่ต้องการสอบถามได้เลยค่ะ</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" class="ai-chat-question rounded-xl px-2.5 py-2 text-left text-xs font-semibold" data-ai-question="installment" data-i18n="aiQuestionInstallment">สอบถามผ่อนมือถือ</button>
+                    <button type="button" class="ai-chat-question rounded-xl px-2.5 py-2 text-left text-xs font-semibold" data-ai-question="repair" data-i18n="aiQuestionRepair">ประเมินค่าซ่อม</button>
+                    <button type="button" class="ai-chat-question rounded-xl px-2.5 py-2 text-left text-xs font-semibold" data-ai-question="location" data-i18n="aiQuestionLocation">ที่ตั้งร้านชั้น 2 เซ็นทรัลชลบุรี</button>
+                    <button type="button" class="ai-chat-question rounded-xl px-2.5 py-2 text-left text-xs font-semibold" data-ai-question="account" data-i18n="aiQuestionAccount">กู้คืนบัญชี</button>
+                </div>
+                <div id="ai-chat-messages" class="mt-3 space-y-2" role="log" aria-live="polite"></div>
+            </div>
+            <div class="ai-chat-footer flex shrink-0 items-center gap-2 border-t px-3 py-2">
+                <button id="ai-copy-question" type="button" class="ai-copy-question flex-1 rounded-lg px-2 py-2 text-xs font-semibold" disabled data-i18n="aiCopyQuestion">คัดลอกคำถาม</button>
+                <a href="https://www.techsmartfix-it.org" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950" data-i18n="aiFull">เปิดแชทเต็มจอ (TechSmartFix AI)</a>
             </div>
         </section>
         <button id="ai-toggle" type="button" class="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 font-semibold text-white shadow-xl hover:bg-slate-800" aria-expanded="false" aria-controls="ai-chat-panel">
@@ -1715,8 +1754,16 @@
                 copyNumber: 'Copy number', chatSales: 'Chat with sales', chatRepair: 'Chat with a technician',
                 storeLocation: 'Visit our store', storeDetails: '2nd floor, Central Chonburi',
                 storeHours: 'Open daily, 10:00 AM–9:00 PM', directions: 'Get directions', chatUs: 'Message our store',
-                callUs: 'Call us', aiTitle: 'AI Assistant', aiPowered: 'Powered by TechSmartFix AI',
-                aiEmbedHint: 'If chat does not load, open the full chat.', aiFull: 'Open full chat',
+                callUs: 'Call us', aiTitle: 'AI Assistant • TechSmartFix AI', aiPowered: 'Quick guidance for Channel M customers',
+                aiWelcome: 'Hello! Choose a topic to get started.',
+                aiQuestionInstallment: 'Ask about installments', aiQuestionRepair: 'Get a repair estimate',
+                aiQuestionLocation: 'Store location: 2nd floor, Central Chonburi', aiQuestionAccount: 'Account recovery',
+                aiCopyQuestion: 'Copy question', aiCopySuccess: 'Question copied. Paste it into the full chat.',
+                aiFull: 'Open full chat (TechSmartFix AI)',
+                aiAnswerInstallment: 'Phone installments are offered through finance providers. Bring one original national ID; no credit card is required. Approval and terms depend on the finance provider and application date. Call 086-577-5555 or 064-993-4554 to ask about a device.',
+                aiAnswerRepair: 'Diagnosis and estimates are free, and we confirm the price before repair. Send the device model, symptoms and (if possible) a photo to the store for an initial estimate. Call 086-577-5555 or 064-993-4554.',
+                aiAnswerLocation: 'Channel M is on the 2nd floor of Central Chonburi, 55/88-89 Sukhumvit Road, Samet, Mueang Chonburi, open daily from 10:00 AM to 9:00 PM.',
+                aiAnswerAccount: 'We can assess Apple ID, iCloud and Gmail account access issues after verifying ownership. Please do not share passwords or verification codes in chat; bring relevant proof of ownership to the store.',
                 aiLabel: 'Ask AI Assistant', chatInstallment: 'Chat about installments and eligibility',
                 chatRepairQuote: 'Chat with a technician',
                 heroTitlePrimary: 'Buy, sell, trade in or finance a phone',
@@ -1886,6 +1933,12 @@
                 'คัดลอกพิกัดร้าน': 'Copy store location',
                 '© ': '© '
             }
+        };
+        const AI_CHAT_TOPICS = {
+            installment: { question: 'aiQuestionInstallment', answer: 'aiAnswerInstallment', thAnswer: 'ร้านมีบริการผ่อนมือถือผ่านไฟแนนซ์ ใช้บัตรประชาชนตัวจริง 1 ใบและไม่ใช้บัตรเครดิต การอนุมัติและเงื่อนไขขึ้นอยู่กับไฟแนนซ์และวันที่สมัคร สอบถามรุ่นที่สนใจได้ที่ 086-577-5555 หรือ 064-993-4554' },
+            repair: { question: 'aiQuestionRepair', answer: 'aiAnswerRepair', thAnswer: 'ตรวจเช็กอาการและประเมินราคาฟรี พร้อมแจ้งราคาก่อนเริ่มซ่อม ส่งรุ่นมือถือ อาการ และรูปถ่าย (ถ้ามี) เพื่อสอบถามเบื้องต้นได้ โทร 086-577-5555 หรือ 064-993-4554' },
+            location: { question: 'aiQuestionLocation', answer: 'aiAnswerLocation', thAnswer: 'ร้าน Channel M อยู่ชั้น 2 เซ็นทรัลชลบุรี เลขที่ 55/88-89 ถ.สุขุมวิท ต.เสม็ด อ.เมืองชลบุรี เปิดทุกวัน 10:00–21:00 น.' },
+            account: { question: 'aiQuestionAccount', answer: 'aiAnswerAccount', thAnswer: 'ร้านช่วยตรวจสอบปัญหาการเข้าใช้ Apple ID, iCloud และ Gmail โดยต้องยืนยันความเป็นเจ้าของบัญชีหรืออุปกรณ์ กรุณาอย่าส่งรหัสผ่านหรือรหัสยืนยันทางแชท และเตรียมหลักฐานที่เกี่ยวข้องมาให้ช่างตรวจสอบ' }
         };
         const LANG_TEXTS = new WeakMap();
         let currentPageLanguage = 'th';
@@ -2090,6 +2143,29 @@
         document.getElementById('ai-minimize').addEventListener('click', () => {
             aiPanel.hidden = true;
             aiToggle.setAttribute('aria-expanded', 'false');
+        });
+        let latestAIQuestion = '';
+        document.querySelectorAll('[data-ai-question]').forEach(button => {
+            button.addEventListener('click', () => {
+                const topic = AI_CHAT_TOPICS[button.dataset.aiQuestion];
+                if (!topic) return;
+                latestAIQuestion = currentPageLanguage === 'en' ? PAGE_LANG.en[topic.question] : button.dataset.thText;
+                const question = document.createElement('p');
+                question.className = 'ai-chat-message rounded-xl px-3 py-2 text-xs font-semibold';
+                question.textContent = latestAIQuestion;
+                const answer = document.createElement('p');
+                answer.className = 'ai-chat-message rounded-xl px-3 py-2 text-xs leading-relaxed';
+                answer.textContent = currentPageLanguage === 'en' ? PAGE_LANG.en[topic.answer] : topic.thAnswer;
+                const messages = document.getElementById('ai-chat-messages');
+                messages.append(question, answer);
+                const chatContent = document.querySelector('.ai-chat-content');
+                chatContent.scrollTop = chatContent.scrollHeight;
+                document.getElementById('ai-copy-question').disabled = false;
+            });
+        });
+        document.getElementById('ai-copy-question').addEventListener('click', () => {
+            if (!latestAIQuestion) return;
+            copyToClipboard(latestAIQuestion, currentPageLanguage === 'en' ? PAGE_LANG.en.aiCopySuccess : 'คัดลอกคำถามแล้ว นำไปวางในแชทเต็มจอได้เลย');
         });
 
         function updateQuoteMessage() {
