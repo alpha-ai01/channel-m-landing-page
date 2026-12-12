@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth" data-theme="dark">
+<html lang="th" class="scroll-smooth" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f1f5f9">
     <script>
         try {
             const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark' || savedTheme === 'light') {
-                document.documentElement.dataset.theme = savedTheme;
-            }
+            const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+            document.documentElement.dataset.theme = initialTheme;
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', initialTheme === 'dark' ? '#111827' : '#f1f5f9');
         } catch (error) {
             console.warn('Unable to read the saved theme preference.', error);
         }
@@ -318,6 +319,8 @@
         .fb-link:hover, .primary-action:hover { background-image: linear-gradient(to right, #155e75, #1e40af) !important; }
         #ai-toggle { background-color: #1e293b !important; color: #e2e8f0 !important; }
         #ai-toggle:hover { background-color: #243147 !important; }
+        html[data-theme="light"] #ai-toggle { background-color: var(--card-bg) !important; color: var(--heading-color) !important; }
+        html[data-theme="light"] #ai-toggle:hover { background-color: var(--card-raised) !important; }
         #contact, #model-strip { background-color: var(--layer-bg) !important; }
         input[type=range]::-webkit-slider-thumb { border-color: var(--page-bg); }
         input[type=range]::-webkit-slider-runnable-track { background: var(--card-raised); }
@@ -445,6 +448,10 @@
             place-items: center;
             color: #f1f5f9;
             background: linear-gradient(135deg,#0f172a,#0369a1 65%,#22d3ee);
+        }
+        html[data-theme="light"] .board-fallback {
+            color: #0f172a;
+            background: linear-gradient(135deg,#e2e8f0,#bae6fd 65%,#cffafe);
         }
         .board-fallback i { font-size: 2rem; }
         @media (max-width: 767px) {
@@ -575,8 +582,8 @@
 
                 <!-- Desktop CTA & Mobile Menu Button -->
                 <div class="flex items-center gap-3">
-                    <button type="button" data-theme-toggle class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400" aria-label="Switch to light theme" title="Switch to light theme">
-                        <i data-theme-icon class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <button type="button" data-theme-toggle class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400" aria-label="Switch to dark theme" title="Switch to dark theme">
+                        <i data-theme-icon class="fa-solid fa-moon" aria-hidden="true"></i>
                     </button>
                     <div class="hidden md:flex items-center rounded-xl border border-slate-200 bg-white p-1" role="group" aria-label="Language">
                         <button type="button" class="lang-btn rounded-lg bg-cyan-400 px-3 py-1.5 text-xs font-bold text-slate-950" data-lang="th" aria-pressed="true">TH</button>
@@ -620,8 +627,8 @@
             </div>
             <div class="flex items-center gap-3 px-4 pt-2">
                 <span class="text-sm font-medium text-slate-600" data-i18n="theme">ธีม</span>
-                <button type="button" data-theme-toggle class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400" aria-label="Switch to light theme" title="Switch to light theme">
-                    <i data-theme-icon class="fa-solid fa-sun" aria-hidden="true"></i>
+                <button type="button" data-theme-toggle class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400" aria-label="Switch to dark theme" title="Switch to dark theme">
+                    <i data-theme-icon class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
@@ -1604,8 +1611,9 @@
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
         function setTheme(theme) {
-            const selectedTheme = theme === 'light' ? 'light' : 'dark';
+            const selectedTheme = theme === 'dark' ? 'dark' : 'light';
             document.documentElement.dataset.theme = selectedTheme;
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', selectedTheme === 'dark' ? '#111827' : '#f1f5f9');
             document.querySelectorAll('[data-theme-toggle]').forEach(button => {
                 const nextTheme = selectedTheme === 'dark' ? 'light' : 'dark';
                 button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
