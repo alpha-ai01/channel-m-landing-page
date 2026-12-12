@@ -116,6 +116,54 @@
             background: #1E293B;
             border-radius: 999px;
         }
+
+        /* Bright, readable slate theme */
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .tech-grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(14, 165, 233, .035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, .035) 1px, transparent 1px);
+        }
+        .glass-panel {
+            background: rgba(255,255,255,.94);
+            border-color: #e2e8f0;
+            box-shadow: 0 12px 32px rgba(15,23,42,.06);
+        }
+        .glass-nav { background: rgba(255,255,255,.94); border-bottom-color: #e2e8f0; }
+        [class~="text-white"] { color: #0f172a !important; }
+        [class~="text-slate-200"], [class~="text-slate-300"] { color: #334155 !important; }
+        [class~="text-slate-400"] { color: #475569 !important; }
+        [class~="text-slate-500"] { color: #64748b !important; }
+        [class~="bg-slate-950"], [class~="bg-slate-950/90"], [class~="bg-slate-900"], [class~="bg-slate-900/90"],
+        [class~="bg-slate-900/80"], [class~="bg-slate-800"], [class~="bg-slate-800/90"], [class~="bg-slate-800/80"],
+        [class~="bg-slate-800/70"] {
+            background-color: #f1f5f9 !important;
+        }
+        [class~="border-slate-900"], [class~="border-slate-800"], [class~="border-slate-800/80"],
+        [class~="border-slate-700"], [class~="border-slate-700/70"] { border-color: #e2e8f0 !important; }
+        [class~="bg-slate-900/40"], [class~="bg-slate-900/50"] { background-color: #f1f5f9 !important; }
+        .glow-text { text-shadow: none; }
+        .mobile-link:hover, .service-tab:hover { color: #0369a1; }
+        #mobile-menu { background: rgba(255,255,255,.98); border-color: #e2e8f0; }
+        #location .lg\:col-span-6.bg-slate-950\/90 { background: #f1f5f9 !important; }
+        #board-grid img { aspect-ratio: 16 / 10; object-fit: cover; }
+        #board-modal[hidden], #ai-chat-panel[hidden] { display: none !important; }
+        .board-fallback {
+            aspect-ratio: 16 / 10;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg,#0f172a,#0369a1 65%,#22d3ee);
+        }
+        .board-fallback i { font-size: 2rem; }
+        @media (max-width: 767px) {
+            body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            #ai-widget { bottom: calc(5.2rem + env(safe-area-inset-bottom)); right: .75rem; }
+        }
     </style>
 </head>
 <body class="tech-grid-bg antialiased selection:bg-cyan-400 selection:text-slate-950">
@@ -148,12 +196,17 @@
                     <a href="#installment" class="hover:text-cyan-400 transition-colors">คำนวณผ่อนมือถือ</a>
                     <a href="#repair-quote" class="hover:text-cyan-400 transition-colors">ประเมินค่าซ่อม</a>
                     <a href="#warranty" class="hover:text-cyan-400 transition-colors">การรับประกัน</a>
+                    <a href="#board" class="hover:text-cyan-400 transition-colors" data-i18n="navBoard">บอร์ดกิจกรรม</a>
                     <a href="#location" class="hover:text-cyan-400 transition-colors">พิกัดร้าน</a>
                 </nav>
 
                 <!-- Desktop CTA & Mobile Menu Button -->
                 <div class="flex items-center gap-3">
-                    <a href="#repair-quote" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20">
+                    <div class="hidden md:flex items-center rounded-xl border border-slate-200 bg-white p-1" role="group" aria-label="Language">
+                        <button type="button" class="lang-btn rounded-lg bg-cyan-400 px-3 py-1.5 text-xs font-bold text-slate-950" data-lang="th" aria-pressed="true">TH</button>
+                        <button type="button" class="lang-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600" data-lang="en" aria-pressed="false">EN</button>
+                    </div>
+                    <a class="fb-link hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-bolt"></i>
                         <span>เช็กสิทธิ์ / ประเมินซ่อม</span>
                     </a>
@@ -178,9 +231,17 @@
             <a href="#warranty" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400">
                 <i class="fa-solid fa-shield-halved w-6 text-cyan-400"></i> มาตรฐานรับประกัน
             </a>
+            <a href="#board" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400" data-i18n="navBoard">
+                บอร์ดกิจกรรม
+            </a>
             <a href="#location" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400">
                 <i class="fa-solid fa-map-location-dot w-6 text-cyan-400"></i> ที่ตั้งร้าน & เวลาเปิด-ปิด
             </a>
+            <div class="flex items-center gap-2 px-4 pt-2" role="group" aria-label="Language">
+                <span class="text-sm font-medium text-slate-600" data-i18n="language">ภาษา / Language</span>
+                <button type="button" class="lang-btn rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950" data-lang="th" aria-pressed="true">TH</button>
+                <button type="button" class="lang-btn rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </header>
 
@@ -212,7 +273,7 @@
 
                     <!-- Dual CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#installment" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 min-h-[48px]">
+                        <a class="fb-link w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 min-h-[48px]" target="_blank" rel="noopener noreferrer">
                             <i class="fa-regular fa-id-card text-lg"></i>
                             <span>เช็กสิทธิ์ผ่อน / สอบถามราคา</span>
                         </a>
@@ -539,6 +600,9 @@
                                 <div class="font-display text-3xl sm:text-4xl font-bold text-white">
                                     ฿<span id="monthly-payment">1,599</span> <span class="text-sm font-sans font-normal text-slate-400">/ เดือน</span>
                                 </div>
+                                <a class="fb-link mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-facebook-messenger"></i><span data-i18n="chatInstallment">แชทสอบถามค่างวดและเช็กสิทธิ์</span>
+                                </a>
                                 <div class="text-xs text-slate-400 mt-1">
                                     เงินดาวน์ประมาณ <span id="down-amount" class="text-slate-200 font-medium">฿1,890</span> • ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)
                                 </div>
@@ -675,6 +739,9 @@
                             <span>ดูพิกัดหน้าร้าน</span>
                         </a>
                     </div>
+                    <a class="fb-link mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-facebook-messenger"></i><span data-i18n="chatRepairQuote">แชทสอบถามช่าง</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -724,6 +791,56 @@
                     <h3 class="text-lg font-bold text-white mb-2">รอรับได้เลย (งานซ่อมด่วน)</h3>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">เปลี่ยนจอ เปลี่ยนแบตเตอรี่ และแก้ปัญหาซอฟต์แวร์ ใช้เวลาไม่นาน เดินช้อปปิ้งรอรับเครื่องได้ทันที</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer activity and showcase board -->
+    <section id="board" class="bg-slate-50 py-16 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto mb-10 max-w-3xl text-center">
+                <span class="font-display text-sm font-semibold uppercase tracking-wider text-sky-600">CHANNEL M • STORE STORIES</span>
+                <h2 class="mt-2 mb-3 text-2xl font-bold text-slate-900 sm:text-4xl" data-i18n="boardTitle">รีวิว กิจกรรม และผลงานจากหน้าร้าน</h2>
+                <p class="text-sm text-slate-600 sm:text-base" data-i18n="boardIntro">ติดตามเรื่องราวการส่งมอบมือถือ งานซ่อม และกิจกรรมล่าสุดของเรา</p>
+            </div>
+            <div id="board-filters" class="mb-8 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter posts"></div>
+            <div id="board-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+            <p id="board-error" class="hidden mt-6 text-center text-sm text-rose-700" data-i18n="boardError">ไม่สามารถโหลดข้อมูลบอร์ดได้ กรุณาลองใหม่ภายหลัง</p>
+        </div>
+    </section>
+
+    <!-- Contact cards -->
+    <section id="contact" class="bg-white py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 text-center">
+                <span class="font-display text-sm font-semibold uppercase tracking-wider text-sky-600">CONTACT CHANNEL M</span>
+                <h2 class="mt-2 text-2xl font-bold text-slate-900 sm:text-4xl" data-i18n="contactTitle">ติดต่อเราได้สะดวกทุกช่องทาง</h2>
+            </div>
+            <div class="grid gap-5 md:grid-cols-3">
+                <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-100 text-xl text-sky-700"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3 class="mb-2 text-lg font-bold text-slate-900" data-i18n="salesContact">ติดต่อฝ่ายขาย & ผ่อนมือถือ</h3>
+                    <p class="mb-5 text-sm text-slate-600" data-i18n="salesDesc">สอบถามสินค้า ราคา และรายละเอียดการผ่อนชำระ</p>
+                    <a href="tel:0865775555" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">086-577-5555 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
+                    <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="086-577-5555"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
+                    <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatSales">แชทฝ่ายขาย</span></a>
+                </article>
+                <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-xl text-indigo-700"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <h3 class="mb-2 text-lg font-bold text-slate-900" data-i18n="repairContact">ติดต่อฝ่ายซ่อม & กู้ข้อมูล</h3>
+                    <p class="mb-5 text-sm text-slate-600" data-i18n="repairDesc">ปรึกษาช่าง ประเมินอาการ และนัดหมายเข้ารับบริการ</p>
+                    <a href="tel:0649934554" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">064-993-4554 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
+                    <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="064-993-4554"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
+                    <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatRepair">แชทปรึกษาช่าง</span></a>
+                </article>
+                <article class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-xl text-emerald-700"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3 class="mb-2 text-lg font-bold text-slate-900" data-i18n="storeLocation">พิกัดหน้าร้าน</h3>
+                    <p class="mb-2 text-sm font-semibold text-slate-800" data-i18n="storeDetails">ชั้น 2 เซ็นทรัลชลบุรี</p>
+                    <p class="mb-5 text-sm text-slate-600" data-i18n="storeHours">เปิดทุกวัน 10:00 - 21:00 น.</p>
+                    <a href="https://maps.google.com/?q=Central+Chonburi" target="_blank" rel="noopener noreferrer" class="mb-3 block rounded-xl bg-slate-900 px-4 py-3 text-center font-semibold text-white"><i class="fa-solid fa-map mr-2"></i><span data-i18n="directions">เปิดแผนที่นำทาง</span></a>
+                    <a class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatUs">ทักแชทร้าน</span></a>
+                </article>
             </div>
         </div>
     </section>
@@ -860,6 +977,36 @@
             </div>
         </div>
     </footer>
+
+    <!-- Board detail dialog -->
+    <div id="board-modal" class="fixed inset-0 z-[70] grid place-items-center bg-slate-950/60 p-3 sm:p-6" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white shadow-2xl">
+            <div class="sticky top-0 z-10 flex justify-end bg-white/90 p-3 backdrop-blur"><button id="modal-close" type="button" class="rounded-full bg-slate-100 px-4 py-2 text-slate-800" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button></div>
+            <div id="modal-content" class="px-5 pb-6 sm:px-8"></div>
+        </div>
+    </div>
+
+    <!-- AI assistant -->
+    <div id="ai-widget" class="fixed bottom-6 right-5 z-[60]">
+        <section id="ai-chat-panel" class="mb-3 h-[min(480px,70vh)] w-[min(350px,calc(100vw-1.5rem))] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl" hidden aria-label="TechSmartFix AI chat">
+            <div class="flex items-center justify-between bg-slate-900 px-4 py-3 text-white">
+                <div><p class="font-semibold" data-i18n="aiTitle">ผู้ช่วย AI</p><p class="text-xs text-slate-300" data-i18n="aiPowered">เชื่อมต่อ TechSmartFix AI</p></div>
+                <button id="ai-close" type="button" class="rounded-lg px-3 py-2 text-white" aria-label="Close AI chat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <iframe title="TechSmartFix AI Assistant" src="https://www.techsmartfix-it.org" class="h-[calc(100%-7rem)] w-full border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <div class="flex items-center justify-between gap-2 border-t border-slate-200 px-3 py-2">
+                <span class="text-xs text-slate-600" data-i18n="aiEmbedHint">หากแชทไม่แสดง เปิดหน้าต่างเต็มได้</span>
+                <a href="https://www.techsmartfix-it.org" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950" data-i18n="aiFull">เปิดแชทเต็มจอ</a>
+            </div>
+        </section>
+        <button id="ai-toggle" type="button" class="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 font-semibold text-white shadow-xl hover:bg-slate-800" aria-expanded="false" aria-controls="ai-chat-panel">
+            <i class="fa-solid fa-robot text-cyan-300"></i><span data-i18n="aiLabel">สอบถามผู้ช่วย AI</span>
+        </button>
+    </div>
+    <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white/95 p-2 pb-[calc(.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,.1)] md:hidden">
+        <a href="tel:0865775555" class="rounded-xl bg-slate-100 px-3 py-3 text-center text-sm font-bold text-slate-900"><i class="fa-solid fa-phone mr-1"></i><span data-i18n="callUs">โทรหาร้าน</span></a>
+        <a class="fb-link rounded-xl bg-blue-600 px-3 py-3 text-center text-sm font-bold text-white" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-1"></i><span data-i18n="chatUs">ทักแชทร้าน</span></a>
+    </div>
 
     <!-- Interactive Logic (Self-contained Vanilla JS) -->
     <script>
@@ -1053,6 +1200,341 @@
 
         // Initialize Calculator Display
         calculateInstallment();
+    </script>
+    <script>
+        const PAGE_LANG = {
+            en: {
+                navBoard: 'Store stories', language: 'Language', boardTitle: 'Customer reviews, activities & repair showcase',
+                boardIntro: 'See our latest phone handovers, repair work and store activities.',
+                boardError: 'The activity board could not be loaded. Please try again later.',
+                contactTitle: 'Contact us your way', salesContact: 'Sales & phone installments',
+                salesDesc: 'Ask about devices, prices and installment options.', repairContact: 'Repairs & data recovery',
+                repairDesc: 'Talk to a technician, describe an issue or book a service.',
+                copyNumber: 'Copy number', chatSales: 'Chat with sales', chatRepair: 'Chat with a technician',
+                storeLocation: 'Visit our store', storeDetails: '2nd floor, Central Chonburi',
+                storeHours: 'Open daily, 10:00 AM–9:00 PM', directions: 'Get directions', chatUs: 'Message our store',
+                callUs: 'Call us', aiTitle: 'AI Assistant', aiPowered: 'Powered by TechSmartFix AI',
+                aiEmbedHint: 'If chat does not load, open the full chat.', aiFull: 'Open full chat',
+                aiLabel: 'Ask AI Assistant', chatInstallment: 'Chat about installments and eligibility',
+                chatRepairQuote: 'Chat with a technician',
+                'ซื้อมือถือ ผ่อนง่าย': 'Buy a phone with easy installments',
+                'ซ่อมด่วนมาตรฐานช่างมืออาชีพ': 'Fast repairs by professional technicians',
+                'ซื้อมือถือ & ผ่อนผ่านไฟแนนซ์': 'Buy phones & installments through a finance provider',
+                'ซ่อมฮาร์ดแวร์ & เปลี่ยนอะไหล่': 'Hardware repairs & parts replacement',
+                'แก้ไขซอฟต์แวร์ & กู้คืนบัญชี': 'Software support & account recovery',
+                'ผ่อนมือถือด้วยบัตรประชาชน อนุมัติไว ผ่อนผ่านไฟแนนซ์': 'Installments through a finance provider with your national ID, subject to approval',
+                'พร้อมบริการ': 'Available', 'รอรับได้': 'Same-day service', 'เชี่ยวชาญ': 'Expert support',
+                'บัตรใบเดียว': 'One ID card', 'ผ่อนอนุมัติไว': 'Fast eligibility check',
+                '1 ปีเต็ม': '1 full year', 'ประกันแบตเตอรี่': 'Battery warranty',
+                'เช็กฟรี': 'Free check', 'ประเมินราคาก่อนซ่อม': 'Estimate before repair',
+                'ซื้อมือถือ & ผ่อนไฟแนนซ์': 'Phones & installments',
+                'ซ่อมฮาร์ดแวร์ & เปลี่ยนอะไหล่': 'Hardware & parts',
+                'ซอฟต์แวร์ & กู้คืนบัญชี': 'Software & account recovery',
+                'ใช้บัตรประชาชนใบเดียว': 'One national ID card',
+                'รอรับได้เลย • อะไหล่คุณภาพสูง': 'Same-day service • Quality parts',
+                'ปลอดภัย • ข้อมูลไม่สูญหาย': 'Secure service • Protect your data',
+                'ซื้อมือถือ & ผ่อนผ่านไฟแนนซ์': 'Buy phones & finance-provider installments',
+                'ซ่อมฮาร์ดแวร์ & เปลี่ยนอะไหล่': 'Hardware repairs & parts replacement',
+                'จำหน่ายสมาร์ทโฟนและแท็บเล็ตหลากหลายรุ่น พร้อมบริการผ่อนชำระผ่านไฟแนนซ์ ขั้นตอนไม่ยุ่งยาก อนุมัติไว รับเครื่องกลับบ้านได้ทันที': 'Choose from a range of smartphones and tablets. Ask us about finance-provider installments; approval and terms are determined by the provider.',
+                'ผ่อนมือถือด้วยบัตรประชาชน อนุมัติไว ผ่อนผ่านไฟแนนซ์': 'Installments with a national ID, subject to finance approval',
+                'เลือกผ่อนสบายๆ สูงสุด 6 - 24 เดือน': 'Flexible terms from 6 to 24 months',
+                'มีทั้งเครื่องศูนย์มือหนึ่งและเครื่องมือสองคัดเกรด A+': 'New and carefully selected pre-owned devices',
+                'ทดลองคำนวณค่างวด': 'Estimate installments',
+                'แก้ไขทุกอาการเสียของ iPhone, iPad, Android และแท็บเล็ต ด้วยเครื่องมือที่ได้มาตรฐาน ตรวจเช็กอาการฟรี แจ้งราคาก่อนซ่อมทุกครั้ง': 'Repairs for iPhone, iPad, Android and tablets. We diagnose devices and confirm pricing before repair.',
+                'เปลี่ยนหน้าจอ OLED / จอแท้ สีสวยคมชัด ทัชลื่น': 'OLED screen replacement with clear display and responsive touch',
+                'เปลี่ยนแบตเตอรี่ใหม่เต็มความจุ': 'Battery replacement with a 1-year warranty',
+                'ซ่อมเมนบอร์ด เปิดไม่ติด ชาร์จไม่เข้า': 'Mainboard repair for power and charging issues',
+                'ประเมินราคาซ่อมด่วน': 'Get a repair estimate',
+                'ลืมรหัสผ่าน เข้าบัญชีไม่ได้ หรือเครื่องค้างโลโก้ ให้ทีมงานผู้เชี่ยวชาญช่วยกู้คืนและจัดการระบบให้กลับมาใช้งานได้ตามปกติ': 'Get help with forgotten passwords, account access and devices stuck at startup.',
+                'ปลดล็อก / กู้คืนบัญชี Apple ID, iCloud และ Gmail': 'Apple ID, iCloud and Gmail account recovery assistance',
+                'ย้ายข้อมูลเครื่องเก่าไปเครื่องใหม่ครบถ้วน (รูปภาพ/แชท)': 'Transfer photos, chats and other data to a new device',
+                'แก้ปัญหาเครื่องค้าง อัปเดตระบบไม่ผ่าน ล้างเครื่อง': 'Troubleshoot frozen devices and system updates',
+                'ปรึกษาปัญหาซอฟต์แวร์': 'Ask about software support',
+                'บริการของเรา': 'Our services', 'คำนวณผ่อนมือถือ': 'Installment calculator',
+                'ประเมินค่าซ่อม': 'Repair estimate', 'การรับประกัน': 'Warranty',
+                'พิกัดร้าน': 'Store location', 'บริการทั้งหมด': 'All services',
+                'คำนวณค่างวดผ่อน': 'Installment calculator', 'ประเมินค่าซ่อมด่วน': 'Quick repair estimate',
+                'มาตรฐานรับประกัน': 'Warranty', 'ที่ตั้งร้าน & เวลาเปิด-ปิด': 'Location & opening hours',
+                'ศูนย์บริการมือถือครบวงจร • เซ็นทรัลชลบุรี ชั้น 2': 'Your all-in-one mobile service • 2nd floor, Central Chonburi',
+                'ซื้อมือถือ ผ่อนง่าย': 'Buy a phone with easy installments',
+                'ซ่อมด่วนมาตรฐานช่างมืออาชีพ': 'Fast repairs by professional technicians',
+                'ผ่อนมือถือด้วยบัตรประชาชน อนุมัติไว ผ่อนผ่านไฟแนนซ์': 'Easy phone installments with a national ID, subject to finance approval.',
+                'พร้อมบริการ': 'Available', 'รอรับได้': 'Same-day service', 'เชี่ยวชาญ': 'Expert support',
+                'เปิดทุกวัน 10:00 - 21:00 น.': 'Open daily, 10:00 AM–9:00 PM',
+                'ชั้น 2 เซ็นทรัลชลบุรี': '2nd floor, Central Chonburi',
+                'บริการครบวงจรที่ Channel M': 'Complete mobile services at Channel M',
+                'เลือกดูหมวดหมู่บริการที่คุณต้องการ ทั้งซื้อเครื่องใหม่-มือสอง ผ่อนชำระ และงานซ่อมโดยช่างผู้ชำนาญการ': 'Explore new and pre-owned phones, installment options and professional repairs.',
+                'ทั้งหมด (3 หมวด)': 'All (3 categories)', 'ซื้อมือถือ & ผ่อนไฟแนนซ์': 'Phones & installments',
+                'ซ่อมฮาร์ดแวร์ & เปลี่ยนอะไหล่': 'Hardware & parts', 'ซอฟต์แวร์ & กู้คืนบัญชี': 'Software & account recovery',
+                'ซื้อมือถือ & ผ่อนผ่านไฟแนนซ์': 'Buy phones & installments',
+                'ซ่อมฮาร์ดแวร์ & เปลี่ยนอะไหล่': 'Hardware repairs & parts',
+                'แก้ไขซอฟต์แวร์ & กู้คืนบัญชี': 'Software support & account recovery',
+                'คำนวณค่างวดผ่อนมือถือเบื้องต้น': 'Estimate your monthly phone payment',
+                'ราคาเครื่องโดยประมาณ': 'Estimated device price', 'เงินดาวน์เริ่มต้น (เลือกได้ตามความสะดวก)': 'Down payment (choose an amount)',
+                'ระยะเวลาผ่อนชำระ (เดือน)': 'Installment term (months)',
+                'ยอดผ่อนชำระต่อเดือนโดยประมาณ': 'Estimated monthly payment',
+                'เงินดาวน์ประมาณ': 'Estimated down payment', 'คัดลอกยอดเช็กสิทธิ์': 'Copy installment details',
+                'ผ่อนผ่านไฟแนนซ์ (ใช้บัตรประชาชนใบเดียว)': 'Finance-provider installments (one national ID)',
+                'คำนวณค่างวดผ่อนมือถือเบื้องต้น': 'Estimate your monthly phone payment',
+                'วางแผนการผ่อนชำระง่ายๆ เพียงเลือกราคาเครื่องที่ต้องการและจำนวนเดือนที่สะดวก ผ่อนมือถือด้วยบัตรประชาชน อนุมัติไว ผ่อนผ่านไฟแนนซ์ได้ที่หน้าร้าน Channel M ชั้น 2 เซ็นทรัลชลบุรี': 'Estimate a payment by choosing a device price and term. Finance-provider approval and final terms are confirmed in store.',
+                'เตรียมบัตรประชาชนตัวจริงใบเดียว': 'Bring your original national ID',
+                'เช็กสิทธิ์ผ่อนผ่านไฟแนนซ์ รู้ผลไว': 'Check eligibility with the finance provider',
+                'อนุมัติแล้วรับเครื่องกลับไปใช้งานได้ทันที': 'Take your device home after approval',
+                'เงินดาวน์ 0%': '0% down', 'ดาวน์ 0%': '0% down', 'ดาวน์ 10%': '10% down',
+                'ดาวน์ 20%': '20% down', 'ดาวน์ 30%': '30% down',
+                'เดือน': 'month', '6 ด.': '6 mo.', '10 ด.': '10 mo.', '12 ด.': '12 mo.',
+                '18 ด.': '18 mo.', '24 ด.': '24 mo.',
+                '*ตัวเลขเป็นการคำนวณเบื้องต้นเพื่อประกอบการตัดสินใจ เงื่อนไขเงินดาวน์และค่างวดจริงขึ้นอยู่กับการอนุมัติของระบบไฟแนนซ์ ณ วันที่ทำรายการ': '*Figures are estimates only. Actual down payment and installments depend on provider approval and terms at the time of application.',
+                'ประเมินค่าซ่อม & สร้างข้อความสอบถามด่วน': 'Get a repair estimate',
+                'เลือกยี่ห้ออุปกรณ์ของคุณ': 'Select your device brand', 'เลือกอาการเสีย / บริการที่ต้องการ': 'Select an issue or service',
+                'ระบุรุ่นเพิ่มเติม (ถ้าทราบ เช่น iPhone 13 Pro, S23 Ultra)': 'Add your model (e.g. iPhone 13 Pro, S23 Ultra)',
+                'พิมพ์ชื่อรุ่นที่นี่ (ไม่บังคับ)...': 'Enter device model (optional)...',
+                'เลือกยี่ห้ออุปกรณ์ของคุณ': 'Select your device brand',
+                'เลือกอาการเสีย / บริการที่ต้องการ': 'Select an issue or service',
+                'หน้าจอแตก / เปลี่ยนจอ OLED': 'Cracked screen / OLED replacement',
+                'จอภาพไม่ติด ทัชสกรีนรวน เป็นเส้น': 'No display, touch issues or lines on screen',
+                'แบตเตอรี่เสื่อม / แบตบวม': 'Worn or swollen battery',
+                'แบตหมดไว เครื่องดับเอง รับประกัน 1 ปี': 'Fast drain or unexpected shutdown; 1-year warranty',
+                'กู้คืน Apple ID / iCloud / Gmail': 'Apple ID / iCloud / Gmail recovery',
+                'ลืมรหัสผ่าน ปลดล็อกบัญชี ย้ายข้อมูล': 'Forgotten password, account access or data transfer',
+                'ซ่อมบอร์ด / เปิดไม่ติด / ชาร์จไม่เข้า': 'Mainboard / power / charging repair',
+                'เครื่องตกน้ำ ดับสนิท รับประกันงานซ่อม 1 เดือน': 'Liquid damage or no power; 1-month repair warranty',
+                'ระบุรุ่นเพิ่มเติม (ถ้าทราบ เช่น iPhone 13 Pro, S23 Ultra)': 'Add your model (e.g. iPhone 13 Pro, S23 Ultra)',
+                'ข้อความสำหรับส่งสอบถามทางร้าน': 'Message to send to the store',
+                'คัดลอกข้อความประเมินราคา': 'Copy repair inquiry',
+                'บริการรับประกันชัดเจน': 'Clear service warranties',
+                'มั่นใจทุกงานบริการ ด้วยการรับประกันชัดเจน': 'Clear warranties for peace of mind',
+                'เปลี่ยนแบตเตอรี่คุณภาพมาตรฐาน ไฟเต็ม ปลอดภัย พร้อมรับประกันยาวนาน 1 ปีเต็ม': 'Quality battery replacement with a 1-year warranty.',
+                'อุ่นใจหลังการซ่อม ทั้งงานเปลี่ยนอะไหล่และซ่อมเมนบอร์ด รับประกันงานซ่อมและอะไหล่ 1 เดือน': 'Repairs and parts include a 1-month warranty, subject to terms.',
+                'วิเคราะห์ปัญหาตรงจุด แจ้งราคาประเมินชัดเจนก่อนลงมือซ่อม ไม่ซ่อมไม่เสียค่าใช้จ่าย': 'We explain our diagnosis and estimate before repair. No repair, no charge for the initial check.',
+                'เปลี่ยนจอ เปลี่ยนแบตเตอรี่ และแก้ปัญหาซอฟต์แวร์ ใช้เวลาไม่นาน เดินช้อปปิ้งรอรับเครื่องได้ทันที': 'Many screen, battery and software services can be completed while you shop.',
+                'ข้อความสำหรับส่งสอบถามทางร้าน': 'Inquiry message', 'ตรวจเช็กอาการฟรี': 'Free diagnosis',
+                'คัดลอกข้อความประเมินราคา': 'Copy repair inquiry', 'ดูพิกัดหน้าร้าน': 'View store location',
+                'มั่นใจทุกงานบริการ ด้วยการรับประกันชัดเจน': 'Clear warranties for peace of mind',
+                'รับประกันแบตเตอรี่ 1 ปี': '1-year battery warranty', 'รับประกันงานซ่อม 1 เดือน': '1-month repair warranty',
+                'แวะมาหาเราได้ที่ Channel M': 'Visit Channel M',
+                'ที่ตั้งร้าน': 'Store location', 'เวลาเปิดให้บริการ': 'Opening hours',
+                'เอกสารสำหรับผ่อนมือถือ': 'Installment document',
+                'เปิดแผนที่นำทาง (Google Maps)': 'Open directions (Google Maps)',
+                'คัดลอกพิกัดร้าน': 'Copy store location',
+                '© ': '© '
+            }
+        };
+        const LANG_TEXTS = new WeakMap();
+        let currentPageLanguage = 'th';
+        const FACEBOOK_PAGE = atob('aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3Byb2ZpbGUucGhwP2lkPTYxNTk2MzkwNTA2MjM3');
+        const boardCategories = [
+            { id: 'all', th: 'ทั้งหมด', en: 'All' },
+            { id: 'delivery', th: 'ส่งมอบ & ผ่อนมือถือ', en: 'Phone handovers & installments' },
+            { id: 'repair', th: 'ผลงานซ่อม & อะไหล่', en: 'Repairs & parts' },
+            { id: 'promo', th: 'กิจกรรม & โปรโมชั่น', en: 'Events & promotions' },
+            { id: 'tips', th: 'สาระน่ารู้', en: 'Helpful tips' }
+        ];
+        let boardPosts = [];
+        let selectedBoardCategory = 'all';
+
+        document.querySelectorAll('.fb-link').forEach(link => { link.href = FACEBOOK_PAGE; });
+
+        function setLanguage(language) {
+            currentPageLanguage = language === 'en' ? 'en' : 'th';
+            document.documentElement.lang = currentPageLanguage;
+            document.querySelectorAll('.lang-btn').forEach(button => {
+                const active = button.dataset.lang === currentPageLanguage;
+                button.setAttribute('aria-pressed', String(active));
+                button.classList.toggle('bg-cyan-400', active);
+                button.classList.toggle('text-slate-950', active);
+                button.classList.toggle('bg-white', !active);
+            });
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.dataset.i18n;
+                if (PAGE_LANG.en[key]) element.textContent = currentPageLanguage === 'en' ? PAGE_LANG.en[key] : element.dataset.thText || element.textContent;
+                if (!element.dataset.thText) element.dataset.thText = element.textContent;
+            });
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                if (!LANG_TEXTS.has(node)) LANG_TEXTS.set(node, node.nodeValue);
+                const original = LANG_TEXTS.get(node) || '';
+                const phrase = original.trim();
+                const translation = PAGE_LANG.en[phrase];
+                if (translation) {
+                    const leading = original.match(/^\s*/)?.[0] || '';
+                    const trailing = original.match(/\s*$/)?.[0] || '';
+                    node.nodeValue = currentPageLanguage === 'en' ? leading + translation + trailing : original;
+                }
+            }
+            if (document.getElementById('device-model-input')) updateQuoteMessage();
+            renderBoardFilters();
+            renderBoard();
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+        document.querySelectorAll('.copy-phone').forEach(button => button.addEventListener('click', () => {
+            copyToClipboard(button.dataset.phone, currentPageLanguage === 'en' ? 'Phone number copied.' : 'คัดลอกเบอร์โทรศัพท์แล้ว');
+        }));
+
+        function renderBoardFilters() {
+            const host = document.getElementById('board-filters');
+            host.replaceChildren();
+            boardCategories.forEach(category => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = category[currentPageLanguage];
+                button.className = `rounded-full border px-4 py-2.5 text-sm font-semibold transition ${selectedBoardCategory === category.id ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-cyan-500'}`;
+                button.setAttribute('aria-pressed', String(selectedBoardCategory === category.id));
+                button.addEventListener('click', () => { selectedBoardCategory = category.id; renderBoardFilters(); renderBoard(); });
+                host.append(button);
+            });
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById('board-grid');
+            const posts = selectedBoardCategory === 'all' ? boardPosts : boardPosts.filter(post => post.category === selectedBoardCategory);
+            grid.replaceChildren();
+            posts.forEach(post => {
+                const card = document.createElement('article');
+                card.className = 'overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg';
+                const image = document.createElement('img');
+                image.src = post.image;
+                image.alt = post[`title_${currentPageLanguage}`];
+                image.className = 'w-full';
+                image.loading = 'lazy';
+                image.onerror = () => {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'board-fallback';
+                    fallback.setAttribute('aria-label', currentPageLanguage === 'en' ? 'Channel M story preview' : 'ภาพตัวอย่างเรื่องราว Channel M');
+                    const icon = document.createElement('i');
+                    icon.className = 'fa-solid ' + (post.icon || 'fa-mobile-screen-button');
+                    fallback.append(icon);
+                    image.replaceWith(fallback);
+                };
+                const content = document.createElement('div');
+                content.className = 'p-5';
+                const badge = document.createElement('span');
+                badge.className = 'mb-3 inline-flex rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-sky-800';
+                badge.textContent = boardCategories.find(item => item.id === post.category)?.[currentPageLanguage] || '';
+                const title = document.createElement('h3');
+                title.className = 'mb-2 text-lg font-bold text-slate-900';
+                title.textContent = post[`title_${currentPageLanguage}`];
+                const excerpt = document.createElement('p');
+                excerpt.className = 'mb-4 line-clamp-3 text-sm leading-relaxed text-slate-600';
+                excerpt.textContent = post[`excerpt_${currentPageLanguage}`];
+                const more = document.createElement('button');
+                more.type = 'button';
+                more.className = 'font-semibold text-sky-700 hover:text-sky-900';
+                more.textContent = currentPageLanguage === 'en' ? 'Read story →' : 'อ่านเรื่องราว →';
+                more.addEventListener('click', () => openBoardPost(post));
+                content.append(badge, title, excerpt, more);
+                card.append(image, content);
+                grid.append(card);
+            });
+        }
+
+        function openBoardPost(post) {
+            const language = currentPageLanguage;
+            const content = document.getElementById('modal-content');
+            content.replaceChildren();
+            const image = document.createElement('img');
+            image.src = post.image;
+            image.alt = post[`title_${language}`];
+            image.className = 'mb-5 w-full rounded-2xl object-cover';
+            image.onerror = () => {
+                const fallback = document.createElement('div');
+                fallback.className = 'board-fallback mb-5 rounded-2xl';
+                const icon = document.createElement('i');
+                icon.className = 'fa-solid ' + (post.icon || 'fa-mobile-screen-button');
+                fallback.append(icon);
+                image.replaceWith(fallback);
+            };
+            const heading = document.createElement('h2');
+            heading.id = 'modal-title';
+            heading.className = 'mb-3 text-2xl font-bold text-slate-900';
+            heading.textContent = post[`title_${language}`];
+            const body = document.createElement('p');
+            body.className = 'mb-6 whitespace-pre-line leading-relaxed text-slate-700';
+            body.textContent = post[`body_${language}`];
+            const chat = document.createElement('a');
+            chat.href = FACEBOOK_PAGE;
+            chat.target = '_blank';
+            chat.rel = 'noopener noreferrer';
+            chat.className = 'block rounded-xl bg-blue-600 px-5 py-3 text-center font-bold text-white';
+            chat.innerHTML = `<i class="fa-brands fa-facebook-messenger mr-2"></i>${language === 'en' ? 'Ask us about this post' : 'ทักแชทสอบถามเพิ่มเติม'}`;
+            content.append(image, heading, body, chat);
+            document.getElementById('board-modal').hidden = false;
+            document.body.classList.add('overflow-hidden');
+        }
+
+        document.getElementById('modal-close').addEventListener('click', () => {
+            document.getElementById('board-modal').hidden = true;
+            document.body.classList.remove('overflow-hidden');
+        });
+        document.getElementById('board-modal').addEventListener('click', event => {
+            if (event.target.id === 'board-modal') {
+                event.currentTarget.hidden = true;
+                document.body.classList.remove('overflow-hidden');
+            }
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                document.getElementById('board-modal').hidden = true;
+                document.body.classList.remove('overflow-hidden');
+                document.getElementById('ai-chat-panel').hidden = true;
+                document.getElementById('ai-toggle').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        fetch('data/posts.json')
+            .then(response => {
+                if (!response.ok) throw new Error(`Board request failed: ${response.status}`);
+                return response.json();
+            })
+            .then(posts => {
+                if (!Array.isArray(posts)) throw new TypeError('Board data must be an array');
+                boardPosts = posts;
+                document.getElementById('board-error').classList.add('hidden');
+                renderBoard();
+            })
+            .catch(error => {
+                console.error('Unable to load Channel M activity board.', error);
+                document.getElementById('board-error').classList.remove('hidden');
+            });
+
+        const aiToggle = document.getElementById('ai-toggle');
+        const aiPanel = document.getElementById('ai-chat-panel');
+        aiToggle.addEventListener('click', () => {
+            aiPanel.hidden = !aiPanel.hidden;
+            aiToggle.setAttribute('aria-expanded', String(!aiPanel.hidden));
+        });
+        document.getElementById('ai-close').addEventListener('click', () => {
+            aiPanel.hidden = true;
+            aiToggle.setAttribute('aria-expanded', 'false');
+        });
+
+        function updateQuoteMessage() {
+            const model = document.getElementById('device-model-input').value.trim();
+            const device = model ? `${selectedBrand}${currentPageLanguage === 'en' ? ' model ' : ' รุ่น '}${model}` : selectedBrand;
+            const issue = currentPageLanguage === 'en' ? (PAGE_LANG.en[selectedIssue] || selectedIssue) : selectedIssue;
+            const message = currentPageLanguage === 'en'
+                ? `Hello Channel M, I would like a repair estimate for ${device}. Issue: ${issue}.`
+                : `สวัสดีครับ/ค่ะ ร้าน Channel M (เซ็นทรัลชลบุรี ชั้น 2) ขอสอบถามประเมินราคาซ่อม [${device}] อาการ: ${issue} ครับ/ค่ะ`;
+            document.getElementById('generated-quote-text').textContent = message;
+        }
+
+        function copyInstallmentInquiry() {
+            const message = currentPageLanguage === 'en'
+                ? `Hello Channel M, please check installment eligibility for a ฿${calcPrice.toLocaleString('en-US')} phone. Down payment: ${calcDownPercent}% (${downAmountDisplay.textContent}); term: ${calcMonths} months; estimated payment: ฿${monthlyPaymentDisplay.textContent}/month.`
+                : `สวัสดีครับ/ค่ะ ร้าน Channel M (เซ็นทรัลชลบุรี ชั้น 2) สนใจเช็กสิทธิ์ผ่อนมือถือผ่านไฟแนนซ์ (บัตรประชาชนใบเดียว) ราคาเครื่องประมาณ ฿${calcPrice.toLocaleString('th-TH')} ดาวน์ ${calcDownPercent}% (${downAmountDisplay.textContent}) ผ่อน ${calcMonths} เดือน (ค่างวดประมาณ ฿${monthlyPaymentDisplay.textContent}/เดือน) ครับ/ค่ะ`;
+            copyToClipboard(message, currentPageLanguage === 'en' ? 'Installment details copied.' : 'คัดลอกรายละเอียดค่างวดเรียบร้อย! ส่งเข้าแชทร้านได้เลย');
+        }
+
+        function copyRepairQuote() {
+            copyToClipboard(
+                document.getElementById('generated-quote-text').textContent,
+                currentPageLanguage === 'en' ? 'Repair inquiry copied.' : 'คัดลอกข้อความประเมินค่าซ่อมแล้ว! ส่งให้แอดมินได้ทันที'
+            );
+        }
+
+        setLanguage('th');
     </script>
 </body>
 </html>
