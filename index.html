@@ -2333,14 +2333,20 @@
         }
 
         function removeContactDetails(text) {
-            return String(text)
+            const contactDetails = /(?:\b(?:address|street|road|district|province|postal\s+code|zip\s+code|contact(?:\s+us)?|call\s+(?:us|the\s+store)|facebook|messenger|whatsapp|instagram|line\s*(?:id|official|oa)?)\b|ที่อยู่|ถนน|ตำบล|อำเภอ|จังหวัด|รหัสไปรษณีย์|หมู่ที่|ติดต่อ(?:ร้าน|เรา|สอบถาม|ได้ที่)?|เบอร์(?:โทร)?|หมายเลขโทรศัพท์|โทรหา|เฟซบุ๊ก|ไลน์|อินสตาแกรม)/i;
+            const sanitized = String(text)
                 .replace(/\[[^\]]+\]\([^)]*\)/g, '')
                 .replace(/\b(?:https?:\/\/|www\.)[^\s<>()]+/gi, '')
-                .replace(/\b(?:[a-z0-9-]+\.)+(?:com|org|net|io|co|th|me|app|link)(?:\/[^\s<>()]*)?/gi, '')
+                .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s<>()]*)?/gi, '')
                 .replace(/<[^>]*>/g, '')
                 .replace(/\b[\w.+-]+@[\w.-]+\.[A-Z]{2,}\b/gi, '')
                 .replace(/\b(?:\+?66|0)[\s().-]?\d(?:[\s().-]?\d){8,9}\b/g, '')
                 .replace(/@[a-z0-9._]{2,}/gi, '')
+                .trim();
+            return sanitized
+                .split(/(?<=[.!?。！？])\s+|\n+/)
+                .filter(sentence => !contactDetails.test(sentence))
+                .join(' ')
                 .trim();
         }
 
