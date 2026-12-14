@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f1f5f9">
+    <meta name="theme-color" content="#F4F7FA">
     <script>
         try {
             const savedTheme = localStorage.getItem('theme');
             const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
             document.documentElement.dataset.theme = initialTheme;
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', initialTheme === 'dark' ? '#111827' : '#f1f5f9');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', initialTheme === 'dark' ? '#111827' : '#F4F7FA');
         } catch (error) {
             console.warn('Unable to read the saved theme preference.', error);
         }
@@ -300,17 +300,17 @@
         }
         html[data-theme="light"] {
             color-scheme: light;
-            --page-bg: #f1f5f9;
-            --layer-bg: #e2e8f0;
-            --card-bg: #ffffff;
-            --card-raised: #f8fafc;
-            --border-color: #cbd5e1;
+            --page-bg: #F4F7FA;
+            --layer-bg: #EDF2F7;
+            --card-bg: #FFFFFF;
+            --card-raised: #F8FAFC;
+            --border-color: #DCE6F2;
             --heading-color: #0f172a;
             --text-color: #334155;
             --muted-color: #475569;
             --accent-color: #0369a1;
-            --input-bg: #ffffff;
-            --badge-bg: rgba(226, 232, 240, .8);
+            --input-bg: #FFFFFF;
+            --badge-bg: rgba(237, 242, 247, .9);
             --danger-color: #be123c;
         }
         *, *::before, *::after {
@@ -347,6 +347,7 @@
             background: #1877f2 !important;
             color: #fff !important;
             box-shadow: 0 8px 20px rgba(24, 119, 242, .24);
+            overflow-wrap: anywhere;
         }
         .fb-link:hover { background: #0c63d4 !important; }
         .primary-action {
@@ -363,7 +364,8 @@
         input[type=range]::-webkit-slider-runnable-track { background: var(--card-raised); }
         #mobile-menu { background: rgba(17, 24, 39, .97); border-color: var(--border-color); }
         [class~="bg-white"], [class~="bg-white/90"], [class~="bg-white/95"] { background-color: var(--card-bg) !important; }
-        [class~="bg-slate-50"], [class~="bg-slate-100"] { background-color: var(--card-raised) !important; }
+        [class~="bg-slate-50"] { background-color: var(--card-bg) !important; }
+        [class~="bg-slate-100"] { background-color: var(--card-raised) !important; }
         [class~="bg-slate-950"], [class~="bg-slate-950/90"], [class~="bg-slate-950/95"],
         [class~="bg-slate-900"], [class~="bg-slate-900/90"], [class~="bg-slate-900/80"],
         [class~="bg-slate-900/50"], [class~="bg-slate-900/40"] { background-color: var(--layer-bg) !important; }
@@ -415,15 +417,15 @@
                 linear-gradient(to bottom, rgba(14, 116, 144, .035) 1px, transparent 1px);
         }
         html[data-theme="light"] .glass-panel {
-            background: rgba(255, 255, 255, .92);
+            background: var(--card-bg);
             border-color: var(--border-color);
             box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
         }
         html[data-theme="light"] .glass-nav {
-            background: rgba(241, 245, 249, .9);
+            background: rgba(244, 247, 250, .94);
             border-bottom-color: var(--border-color);
         }
-        html[data-theme="light"] #mobile-menu { background: rgba(241, 245, 249, .98); }
+        html[data-theme="light"] #mobile-menu { background: rgba(244, 247, 250, .98); }
         html[data-theme="light"] [class~="bg-cyan-950"], html[data-theme="light"] [class~="bg-cyan-950/90"],
         html[data-theme="light"] [class~="bg-cyan-950/80"], html[data-theme="light"] [class~="bg-cyan-950/70"] {
             background-color: var(--badge-bg) !important;
@@ -501,7 +503,7 @@
         }
         .board-fallback i { font-size: 2rem; }
         @media (max-width: 767px) {
-            body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
             #ai-widget { bottom: calc(5.2rem + env(safe-area-inset-bottom)); right: .75rem; }
             #site-footer .footer-hours { padding-right: 10rem; }
         }
@@ -637,7 +639,7 @@
                         <button type="button" class="lang-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600" data-lang="en" aria-pressed="false">EN</button>
                     </div>
                     <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-bolt"></i>
+                        <i class="fa-brands fa-facebook shrink-0" aria-hidden="true"></i>
                         <span data-i18n="navTopCta">เช็กสิทธิ์ / ประเมินซ่อม</span>
                     </a>
                     <button id="mobile-menu-btn" aria-label="เปิดเมนู" data-i18n-aria-label="mobileMenuOpen" data-th-aria-label="เปิดเมนู" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-cyan-400 focus:outline-none">
@@ -712,7 +714,7 @@
                     <!-- Dual CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                         <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold text-base flex items-center justify-center gap-2.5 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 min-h-[48px]" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-regular fa-id-card text-lg"></i>
+                            <i class="fa-brands fa-facebook shrink-0 text-lg" aria-hidden="true"></i>
                             <span data-i18n="heroPrimaryCta">Facebook Page</span>
                         </a>
                         <a href="#repair-quote" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-panel hover:border-cyan-400/60 text-white font-semibold text-base flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5 min-h-[48px]">
@@ -724,16 +726,16 @@
                     <!-- Quick Feature Pills -->
                     <div class="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-2 sm:gap-6 max-w-lg mx-auto lg:mx-0 text-left">
                         <div class="min-w-0">
-                            <div class="font-display font-bold text-sm sm:text-2xl text-cyan-400 truncate">บัตรใบเดียว</div>
-                            <div class="text-[10px] sm:text-xs text-slate-400 truncate">ผ่อนอนุมัติไว</div>
+                            <div class="font-display font-bold text-sm sm:text-2xl text-cyan-400 break-words leading-tight">บัตรใบเดียว</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 break-words leading-snug">ผ่อนอนุมัติไว</div>
                         </div>
                         <div class="min-w-0">
-                            <div class="font-display font-bold text-sm sm:text-2xl text-white truncate">1 ปีเต็ม</div>
-                            <div class="text-[10px] sm:text-xs text-slate-400 truncate">ประกันแบตเตอรี่</div>
+                            <div class="font-display font-bold text-sm sm:text-2xl text-white break-words leading-tight">1 ปีเต็ม</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 break-words leading-snug">ประกันแบตเตอรี่</div>
                         </div>
                         <div class="min-w-0">
-                            <div class="font-display font-bold text-sm sm:text-2xl text-sky-400 truncate">เช็กฟรี</div>
-                            <div class="text-[10px] sm:text-xs text-slate-400 truncate">ประเมินราคาก่อนซ่อม</div>
+                            <div class="font-display font-bold text-sm sm:text-2xl text-sky-400 break-words leading-tight">เช็กฟรี</div>
+                            <div class="text-[11px] sm:text-xs text-slate-400 break-words leading-snug">ประเมินราคาก่อนซ่อม</div>
                         </div>
                     </div>
                 </div>
@@ -1095,7 +1097,7 @@
                                 </div>
                                 <div class="installment-chat-actions mt-3 grid grid-cols-2 gap-2">
                                     <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-center text-xs font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
-                                        <i class="fa-brands fa-facebook-messenger shrink-0"></i><span class="leading-tight" data-i18n="chatInstallment">Facebook Page • สอบถามค่างวด</span>
+                                        <i class="fa-brands fa-facebook shrink-0" aria-hidden="true"></i><span class="leading-tight" data-i18n="chatInstallment">Facebook Page • สอบถามค่างวด</span>
                                     </a>
                                     <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link flex min-w-0 items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-xs font-bold">
                                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -1280,7 +1282,7 @@
                     </div>
                     <div class="mt-3 grid grid-cols-2 gap-2">
                         <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-center text-xs font-bold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-facebook-messenger shrink-0"></i><span class="leading-tight" data-i18n="chatRepairQuote">Facebook Page • สอบถามช่าง</span>
+                            <i class="fa-brands fa-facebook shrink-0" aria-hidden="true"></i><span class="leading-tight" data-i18n="chatRepairQuote">Facebook Page • สอบถามช่าง</span>
                         </a>
                         <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link flex min-w-0 items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-xs font-bold">
                             <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -1415,7 +1417,7 @@
                     <p class="mb-5 text-sm text-slate-600" data-i18n="salesDesc">สอบถามสินค้า ราคา และรายละเอียดการผ่อนชำระ</p>
                     <a href="tel:0865775555" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">086-577-5555 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
                     <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="086-577-5555"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
-                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatSales">Facebook Page • ฝ่ายขาย</span></a>
+                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook mr-2" aria-hidden="true"></i><span data-i18n="chatSales">Facebook Page • ฝ่ายขาย</span></a>
                     <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center font-semibold">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                             <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
@@ -1430,7 +1432,7 @@
                     <p class="mb-5 text-sm text-slate-600" data-i18n="repairDesc">ปรึกษาช่าง ประเมินอาการ และนัดหมายเข้ารับบริการ</p>
                     <a href="tel:0649935445" class="mb-3 block rounded-xl bg-white px-4 py-3 text-center font-display text-xl font-bold text-slate-900 shadow-sm ring-1 ring-slate-200">064-993-5445 <i class="fa-solid fa-phone ml-1 text-sky-600"></i></a>
                     <button type="button" class="copy-phone mb-3 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700" data-phone="064-993-5445"><i class="fa-regular fa-copy mr-2"></i><span data-i18n="copyNumber">คัดลอกเบอร์</span></button>
-                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatRepair">Facebook Page • ปรึกษาช่าง</span></a>
+                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook mr-2" aria-hidden="true"></i><span data-i18n="chatRepair">Facebook Page • ปรึกษาช่าง</span></a>
                     <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center font-semibold">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                             <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
@@ -1445,7 +1447,7 @@
                     <p class="mb-2 text-sm font-semibold text-slate-800" data-i18n="storeDetails">ชั้น 2 โซน e-center หน้า Shop True ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000</p>
                     <p class="mb-2 text-xs leading-relaxed text-slate-600" data-i18n="storeAddress">55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 (ประเทศไทย)</p>
                     <p class="mb-5 break-words text-sm leading-relaxed text-slate-600" data-i18n="storeHours">จันทร์ – ศุกร์ 10:30 – 21:00 น. | เสาร์ และวันหยุดนักขัตฤกษ์ 10:00 – 21:30 น. | อาทิตย์ 10:00 – 21:00 น.</p>
-                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-2"></i><span data-i18n="chatUs">Facebook Page</span></a>
+                    <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white hover:bg-blue-700" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook mr-2" aria-hidden="true"></i><span data-i18n="chatUs">Facebook Page</span></a>
                     <a href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer" class="line-link mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-center font-semibold">
                         <svg class="h-5 w-5 shrink-0" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
                             <path fill="#fff" d="M20 3C10.6 3 3 9.5 3 17.5c0 4.7 2.5 8.9 6.7 11.6l-.8 5.1c-.1.8.8 1.3 1.5.8l5.2-3.1c1.4.3 2.9.5 4.4.5 9.4 0 17-6.5 17-14.5S29.4 3 20 3z"/>
@@ -1664,7 +1666,7 @@
     </div>
     <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white/95 p-2 pb-[calc(.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,.1)] md:hidden">
         <a href="tel:0865775555" class="rounded-xl bg-slate-100 px-3 py-3 text-center text-sm font-bold text-slate-900"><i class="fa-solid fa-phone mr-1"></i><span data-i18n="callUs">โทรหาร้าน</span></a>
-        <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link rounded-xl bg-blue-600 px-3 py-3 text-center text-sm font-bold text-white" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-messenger mr-1"></i><span data-i18n="chatUs">Facebook Page</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61596390506237" class="fb-link flex min-w-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-3 text-center text-sm font-bold text-white" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook shrink-0" aria-hidden="true"></i><span class="min-w-0 break-words" data-i18n="chatUs">Facebook Page</span></a>
     </div>
 
     <!-- Interactive Logic (Self-contained Vanilla JS) -->
@@ -1722,7 +1724,7 @@
         function setTheme(theme) {
             const selectedTheme = theme === 'dark' ? 'dark' : 'light';
             document.documentElement.dataset.theme = selectedTheme;
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', selectedTheme === 'dark' ? '#111827' : '#f1f5f9');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', selectedTheme === 'dark' ? '#111827' : '#F4F7FA');
             document.querySelectorAll('[data-theme-toggle]').forEach(button => {
                 const nextTheme = selectedTheme === 'dark' ? 'light' : 'dark';
                 button.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
@@ -2331,7 +2333,7 @@
             chat.target = '_blank';
             chat.rel = 'noopener noreferrer';
             chat.className = 'block rounded-xl bg-blue-600 px-5 py-3 text-center font-bold text-white';
-            chat.innerHTML = `<i class="fa-brands fa-facebook-messenger mr-2"></i>${language === 'en' ? 'Ask us about this post' : 'ทักแชทสอบถามเพิ่มเติม'}`;
+            chat.innerHTML = `<i class="fa-brands fa-facebook mr-2" aria-hidden="true"></i>${language === 'en' ? 'Ask us about this post' : 'ทักแชทสอบถามเพิ่มเติม'}`;
             content.append(image, heading, body, chat);
             document.getElementById('board-modal').hidden = false;
             document.body.classList.add('overflow-hidden');
