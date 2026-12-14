@@ -445,12 +445,15 @@
             display: flex;
             flex-direction: column;
             height: min(445px, 68vh);
+            min-width: 0;
+            max-width: calc(100vw - 1rem);
             background-color: var(--card-bg);
             border-color: var(--border-color);
             color: var(--text-color);
         }
         #ai-chat-panel .ai-chat-header { background-color: var(--layer-bg); color: var(--heading-color); }
         #ai-chat-panel .ai-chat-header p { color: var(--heading-color); }
+        #ai-chat-panel .ai-chat-content { overflow-wrap: anywhere; }
         #ai-chat-panel .ai-chat-content { min-height: 0; }
         #ai-chat-panel .ai-chat-message { background-color: var(--card-raised); color: var(--text-color); }
         #ai-chat-panel .ai-chat-footer { border-color: var(--border-color); }
@@ -594,7 +597,10 @@
             #location .lg\:col-span-6 { padding: 1.25rem; }
             .labs-card-footer { display: grid; justify-content: start; gap: .25rem; font-size: .66rem; }
             #ai-widget { right: .5rem; }
-            #ai-chat-panel { height: min(58vh, 410px); width: min(340px, calc(100vw - 1rem)); }
+            #ai-chat-panel { height: min(42vh, 340px); width: min(340px, calc(100vw - 1rem)); }
+        }
+        @media (max-width: 767px) and (max-height: 480px) {
+            #ai-chat-panel { height: min(34vh, 150px); }
         }
     </style>
 </head>
@@ -1644,10 +1650,10 @@
     <div id="ai-widget" class="fixed bottom-6 right-5 z-[60]">
         <section id="ai-chat-panel" class="mb-3 overflow-hidden rounded-3xl border shadow-2xl" hidden aria-label="AI repair price assistant chat">
             <div class="ai-chat-header flex shrink-0 items-center justify-between px-4 py-3">
-                <p class="font-semibold" data-i18n="aiTitle">ผู้ช่วยประเมินราคา AI • Channel M</p>
+                <p class="min-w-0 break-words font-semibold" data-i18n="aiTitle">ผู้ช่วยประเมินราคา AI • Channel M</p>
                 <div class="flex items-center gap-1">
-                    <button id="ai-minimize" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ย่อหน้าต่างแชท" title="ย่อหน้าต่างแชท"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
-                    <button id="ai-close" type="button" class="rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ปิดหน้าต่างแชท" title="ปิดหน้าต่างแชท"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <button id="ai-minimize" type="button" class="shrink-0 rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ย่อหน้าต่างแชท" title="ย่อหน้าต่างแชท"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                    <button id="ai-close" type="button" class="shrink-0 rounded-lg px-2.5 py-2 text-white hover:bg-slate-700" aria-label="ปิดหน้าต่างแชท" title="ปิดหน้าต่างแชท"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div id="ai-chat-content" class="ai-chat-content flex-1 overflow-y-auto p-3">
@@ -1661,7 +1667,7 @@
             </div>
             <form id="ai-chat-form" class="ai-chat-footer flex shrink-0 items-center gap-2 border-t px-3 py-2">
                 <input id="ai-chat-input" type="text" class="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm" autocomplete="off" maxlength="1000" data-i18n-placeholder="aiInputPlaceholder" placeholder="พิมพ์ข้อความ..." aria-label="พิมพ์คำถาม">
-                <button id="ai-chat-send" type="submit" class="rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white hover:bg-blue-700" data-i18n="aiSend">ส่ง</button>
+                <button id="ai-chat-send" type="submit" class="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold text-white hover:bg-blue-700" data-i18n="aiSend">ส่ง</button>
             </form>
         </section>
         <button id="ai-toggle" type="button" class="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 font-semibold text-white shadow-xl hover:bg-slate-800" aria-expanded="false" aria-controls="ai-chat-panel">
@@ -1675,7 +1681,7 @@
 
     <!-- Interactive Logic (Self-contained Vanilla JS) -->
     <script>
-        const RAG_CHAT_API_URL = 'https://service.techsmartfix-it.org/api/chat';
+        const RAG_CHAT_API_URL = 'https://techsmartfix-ai-landing.onrender.com/api/chat';
 
         // Set Current Year
         document.getElementById('current-year').textContent = new Date().getFullYear();
@@ -1982,7 +1988,10 @@
                 aiTyping: 'Typing',
                 aiInputPlaceholder: 'Type a message...',
                 aiSend: 'Send',
-                aiFallback: 'Sorry, I could not connect right now. You can review the store information or contact the store through the main channels shown on this page.',
+                aiFallback: 'The assistant could not connect right now. Please check your connection and try again later, or contact the store using the Facebook Page or LINE buttons on this page.',
+                aiTimeoutFallback: 'The assistant took too long to respond. Please try again later, or contact the store using the Facebook Page or LINE buttons on this page.',
+                aiServerFallback: 'The chat service is temporarily unavailable. Please try again later, or contact the store using the Facebook Page or LINE buttons on this page.',
+                aiResponseFallback: 'The chat service returned an unreadable reply. Please try again later, or contact the store using the Facebook Page or LINE buttons on this page.',
                 aiLabel: 'Ask AI Assistant', chatInstallment: 'Facebook Page • Installment inquiry',
                 chatRepairQuote: 'Facebook Page • Repair inquiry', chatOnLine: 'LINE Chat',
                 heroTitlePrimary: 'Phone installments in Chonburi at Central Chonburi',
@@ -2443,9 +2452,19 @@
             aiChatTyping.hidden = false;
             aiChatContent.scrollTop = aiChatContent.scrollHeight;
 
-            const fallback = currentPageLanguage === 'en'
-                ? PAGE_LANG.en.aiFallback
-                : 'ขออภัย ขณะนี้เชื่อมต่อระบบไม่สำเร็จ คุณสามารถดูข้อมูลหรือติดต่อผ่านช่องทางหลักของร้านบนหน้าเว็บได้ค่ะ';
+            const fallbackMessages = currentPageLanguage === 'en'
+                ? {
+                    network: PAGE_LANG.en.aiFallback,
+                    timeout: PAGE_LANG.en.aiTimeoutFallback,
+                    server: PAGE_LANG.en.aiServerFallback,
+                    response: PAGE_LANG.en.aiResponseFallback
+                }
+                : {
+                    network: 'ขออภัย ขณะนี้ไม่สามารถเชื่อมต่อระบบแชทได้ โปรดตรวจสอบการเชื่อมต่อหรือลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ',
+                    timeout: 'ขออภัย ระบบแชทใช้เวลาตอบนานเกินไป กรุณาลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ',
+                    server: 'ขออภัย ระบบแชทขัดข้องชั่วคราว กรุณาลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ',
+                    response: 'ขออภัย ระบบแชทไม่สามารถอ่านคำตอบได้ กรุณาลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ'
+                };
             const prompt = `You are Channel M's repair price assistant. Answer only about preliminary repair estimates, device symptoms, and the store's service terms. Reply in the user's language. Do not invent exact prices; explain that estimates are preliminary and ask for the device model or symptoms when needed. Never include URLs, links, social media handles, phone numbers, addresses, or names of finance companies or financial institutions. For questions outside this scope, politely say you can help only with repair estimates, symptoms, and service terms.`;
             const controller = new AbortController();
             const timeoutMs = 15000;
@@ -2473,16 +2492,20 @@
                 appendAIChatMessage('assistant', cleanReply);
             } catch (error) {
                 const requestDetails = { endpoint: RAG_CHAT_API_URL, method: 'POST', timeoutMs };
+                let fallbackMessage = fallbackMessages.response;
                 if (error.name === 'AbortError') {
                     console.error('[Channel M AI] Chat request timed out.', requestDetails, error);
+                    fallbackMessage = fallbackMessages.timeout;
                 } else if (error.name === 'HttpError') {
                     console.error('[Channel M AI] Chat API returned an unsuccessful HTTP status.', requestDetails, error);
+                    fallbackMessage = fallbackMessages.server;
                 } else if (error instanceof TypeError) {
                     console.error('[Channel M AI] Network request failed; check connectivity, DNS, TLS and CORS.', requestDetails, error);
+                    fallbackMessage = fallbackMessages.network;
                 } else {
                     console.error('[Channel M AI] Chat response could not be processed; check the API response format.', requestDetails, error);
                 }
-                appendAIChatMessage('assistant', fallback);
+                appendAIChatMessage('assistant', fallbackMessage);
             } finally {
                 clearTimeout(timeout);
                 aiChatTyping.hidden = true;
