@@ -8,10 +8,12 @@
         try {
             const savedTheme = localStorage.getItem('theme');
             const initialTheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
+            const savedLanguage = localStorage.getItem('language');
             document.documentElement.dataset.theme = initialTheme;
+            document.documentElement.lang = savedLanguage === 'en' ? 'en' : 'th';
             document.querySelector('meta[name="theme-color"]').setAttribute('content', initialTheme === 'dark' ? '#111827' : '#F4F7FA');
         } catch (error) {
-            console.warn('Unable to read the saved theme preference.', error);
+            console.warn('Unable to read saved preferences.', error);
         }
     </script>
     <title>ผ่อนมือถือ ชลบุรี เซ็นทรัลชลบุรี ไม่ใช้บัตรเครดิต ผ่านไฟแนนซ์ | Channel M</title>
@@ -1584,6 +1586,7 @@
                     <a href="#repair-quote" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavRepair">ประเมินค่าซ่อม</a>
                     <a href="#warranty" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavWarranty">การรับประกัน</a>
                     <a href="#location" class="hover:text-cyan-400 transition-colors" data-i18n="footerNavLocation">พิกัดร้าน</a>
+                    <a href="privacy.html" class="hover:text-cyan-400 transition-colors" data-i18n="footerPrivacy">นโยบายความเป็นส่วนตัว</a>
                 </div>
             </div>
 
@@ -1969,6 +1972,7 @@
                 footerNavRepair: 'Repair estimate',
                 footerNavWarranty: 'Warranty',
                 footerNavLocation: 'Store location',
+                footerPrivacy: 'Privacy Policy',
                 footerCopyright: 'Channel M. All rights reserved.',
                 copyNumberLabel: 'Copy phone number',
                 callUs: 'Call us',
@@ -2187,6 +2191,11 @@
 
         function setLanguage(language) {
             currentPageLanguage = language === 'en' ? 'en' : 'th';
+            try {
+                localStorage.setItem('language', currentPageLanguage);
+            } catch (error) {
+                console.warn('Unable to save the language preference.', error);
+            }
             document.documentElement.lang = currentPageLanguage;
             document.title = currentPageLanguage === 'en' ? PAGE_LANG.en.pageTitle : PAGE_TITLE_TH;
             document.querySelector('meta[name="description"]').content = currentPageLanguage === 'en' ? PAGE_LANG.en.metaDescription : PAGE_SEO_TH.description;
@@ -2509,7 +2518,7 @@
             );
         }
 
-        setLanguage('th');
+        setLanguage(document.documentElement.lang);
     </script>
 </body>
 </html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F7FA">
+    <meta name="description" content="นโยบายความเป็นส่วนตัวของ Channel M สำหรับเว็บไซต์และบริการประเมินราคาซ่อมเบื้องต้น">
+    <title>นโยบายความเป็นส่วนตัว | Channel M</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            const savedLanguage = localStorage.getItem('language');
+            document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+            document.documentElement.lang = savedLanguage === 'en' ? 'en' : 'th';
+            document.querySelector('meta[name="theme-color"]').content =
+                document.documentElement.dataset.theme === 'dark' ? '#111827' : '#F4F7FA';
+        } catch (error) {
+            console.warn('Unable to read saved preferences.', error);
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #F4F7FA;
+            --card-bg: #FFFFFF;
+            --layer-bg: #EDF2F7;
+            --border-color: #DCE6F2;
+            --heading-color: #0f172a;
+            --text-color: #334155;
+            --muted-color: #64748b;
+            --accent-color: #0369a1;
+            --accent-soft: #e0f2fe;
+            --shadow-color: rgba(15, 23, 42, .07);
+        }
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --page-bg: #111827;
+            --card-bg: #1e293b;
+            --layer-bg: #162033;
+            --border-color: #334155;
+            --heading-color: #f1f5f9;
+            --text-color: #cbd5e1;
+            --muted-color: #94a3b8;
+            --accent-color: #7dd3fc;
+            --accent-soft: rgba(14, 116, 144, .2);
+            --shadow-color: rgba(2, 8, 23, .25);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { min-height: 100%; }
+        body {
+            margin: 0;
+            background: var(--page-bg);
+            color: var(--text-color);
+            font-family: "Prompt", sans-serif;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+            transition: background-color .2s ease, color .2s ease;
+        }
+        a { color: inherit; }
+        button { font: inherit; }
+        [hidden] { display: none !important; }
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border-color);
+            background: color-mix(in srgb, var(--page-bg) 94%, transparent);
+            backdrop-filter: blur(14px);
+        }
+        .header-inner, main, .site-footer {
+            width: min(100% - 2rem, 68rem);
+            margin-inline: auto;
+        }
+        .header-inner {
+            min-height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .75rem 1rem;
+            padding-block: .6rem;
+        }
+        .brand {
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            color: var(--heading-color);
+            text-decoration: none;
+        }
+        .brand-mark {
+            width: 2.5rem;
+            height: 2.5rem;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: .8rem;
+            background: linear-gradient(135deg, #22d3ee, #2563eb);
+            color: #082f49;
+            font: 700 1.25rem "Space Grotesk", sans-serif;
+        }
+        .brand-name { font: 700 1.15rem "Space Grotesk", sans-serif; }
+        .brand-name span { color: var(--accent-color); }
+        .header-actions {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .lang-switch {
+            display: inline-flex;
+            padding: .2rem;
+            gap: .15rem;
+            border: 1px solid var(--border-color);
+            border-radius: .8rem;
+            background: var(--card-bg);
+        }
+        .lang-button, .theme-button, .home-link {
+            min-height: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            border: 1px solid transparent;
+            border-radius: .65rem;
+            font-size: .85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .lang-button {
+            min-width: 2.6rem;
+            padding: .35rem .55rem;
+            background: transparent;
+            color: var(--muted-color);
+        }
+        .lang-button[aria-pressed="true"] {
+            background: #22d3ee;
+            color: #082f49;
+        }
+        .theme-button {
+            width: 2.5rem;
+            background: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--heading-color);
+        }
+        .home-link {
+            padding: .45rem .8rem;
+            background: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--heading-color);
+        }
+        .home-link:hover, .theme-button:hover { border-color: var(--accent-color); }
+        main { padding-block: clamp(2rem, 5vw, 4rem); }
+        .page-heading { margin: 0 0 1.5rem; }
+        .eyebrow {
+            display: inline-flex;
+            margin-bottom: .6rem;
+            padding: .25rem .7rem;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            font-size: .78rem;
+            font-weight: 600;
+        }
+        h1, h2, h3 { color: var(--heading-color); }
+        h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 5vw, 2.5rem);
+            line-height: 1.25;
+        }
+        .intro { max-width: 52rem; margin: .75rem 0 0; color: var(--muted-color); }
+        .policy-list { display: grid; gap: 1rem; }
+        .policy-section {
+            min-width: 0;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border: 1px solid var(--border-color);
+            border-radius: 1.15rem;
+            background: var(--card-bg);
+            box-shadow: 0 4px 18px var(--shadow-color);
+        }
+        .section-title {
+            display: flex;
+            align-items: flex-start;
+            gap: .75rem;
+            margin: 0 0 .65rem;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+        .section-number {
+            width: 1.8rem;
+            height: 1.8rem;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            border-radius: .6rem;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            font: 700 .9rem "Space Grotesk", sans-serif;
+        }
+        .policy-section p { margin: .5rem 0 0; }
+        .policy-section ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+        .policy-section li + li { margin-top: .25rem; }
+        .contact-address { color: var(--muted-color); }
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: 1rem;
+        }
+        .contact-button {
+            min-width: 0;
+            min-height: 2.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            padding: .6rem 1rem;
+            border-radius: .8rem;
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+        .contact-button i { flex: 0 0 auto; }
+        .facebook-button { background: #1877f2; }
+        .line-button { background: #06a94d; }
+        .map-button { background: #334155; }
+        .contact-button:hover { filter: brightness(.92); }
+        .site-footer {
+            padding-block: 0 2rem;
+            color: var(--muted-color);
+            font-size: .8rem;
+            text-align: center;
+        }
+        @media (max-width: 520px) {
+            .header-inner, main, .site-footer { width: min(100% - 1.25rem, 68rem); }
+            .header-inner { align-items: flex-start; }
+            .header-actions { gap: .35rem; }
+            .home-link { padding-inline: .65rem; }
+            .contact-actions { display: grid; grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Channel M">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span class="brand-name">Channel <span>M</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="เลือกภาษา / Select language">
+                    <button class="lang-button" type="button" data-language-button="th" aria-pressed="true">TH</button>
+                    <button class="lang-button" type="button" data-language-button="en" aria-pressed="false">EN</button>
+                </div>
+                <button class="theme-button" id="theme-toggle" type="button" aria-label="เปลี่ยนเป็นธีมมืด" title="เปลี่ยนเป็นธีมมืด">
+                    <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+                </button>
+                <a class="home-link" href="index.html">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                    <span data-language-content="th">กลับหน้าหลัก</span>
+                    <span data-language-content="en" hidden>Back to home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-heading">
+            <span class="eyebrow">
+                <span data-language-content="th">Channel M • ความเป็นส่วนตัว</span>
+                <span data-language-content="en" hidden>Channel M • Privacy</span>
+            </span>
+            <h1>
+                <span data-language-content="th">นโยบายความเป็นส่วนตัว</span>
+                <span data-language-content="en" hidden>Privacy Policy</span>
+            </h1>
+            <p class="intro">
+                <span data-language-content="th">นโยบายนี้อธิบายข้อมูลที่เกี่ยวข้องกับการใช้เว็บไซต์และช่องทางบริการออนไลน์ของ Channel M</span>
+                <span data-language-content="en" hidden>This policy explains how information is handled when you use Channel M’s website and online services.</span>
+            </p>
+        </div>
+
+        <div class="policy-list">
+            <section class="policy-section">
+                <h2 class="section-title"><span class="section-number">1</span>
+                    <span data-language-content="th">ข้อมูลที่มีการประมวลผล</span>
+                    <span data-language-content="en" hidden>Information processed</span>
+                </h2>
+                <div data-language-content="th">
+                    <p>เว็บไซต์หลักไม่มีแบบฟอร์มออนไลน์ที่ขอเลขบัตรประชาชนหรือข้อมูลส่วนตัวเชิงลึก การคำนวณบนหน้าเว็บทำงานในเบราว์เซอร์ และเว็บไซต์บันทึกค่าธีมกับภาษาที่เลือกไว้ใน localStorage ของเบราว์เซอร์</p>
+                    <p>หากคุณส่งคำถามในกล่องแชทผู้ช่วย AI ข้อความนั้นจะถูกส่งไปประมวลผลเพื่อช่วยประเมินราคาซ่อมเบื้องต้น โปรดอย่าส่งเลขบัตรประชาชน รหัสผ่าน รหัส OTP ข้อมูลการเงิน หรือข้อมูลส่วนตัวสำคัญอื่น ๆ ในแชท</p>
+                </div>
+                <div data-language-content="en" hidden>
+                    <p>The main website has no online form requesting national ID numbers or detailed personal information. Calculations run in your browser, and the website stores your selected theme and language in your browser’s localStorage.</p>
+                    <p>If you send a question through the AI assistant chat, it is sent for processing to help provide a preliminary repair estimate. Do not send national ID numbers, passwords, one-time codes, financial details, or other sensitive personal information in chat.</p>
+                </div>
+            </section>
+
+            <section class="policy-section">
+                <h2 class="section-title"><span class="section-number">2</span>
+                    <span data-language-content="th">วัตถุประสงค์การใช้ข้อมูล</span>
+                    <span data-language-content="en" hidden>How information is used</span>
+                </h2>
+                <div data-language-content="th">
+                    <p>ใช้ข้อความคำถามเพื่อช่วยตอบข้อสงสัย ประเมินราคาซ่อมเบื้องต้น และแนะนำบริการของร้าน ได้แก่ การซื้อ ขาย เทิร์นอุปกรณ์ และการผ่อนผ่านไฟแนนซ์</p>
+                </div>
+                <div data-language-content="en" hidden>
+                    <p>Questions are used to help answer inquiries, provide preliminary repair estimates, and explain store services, including buying, selling, trading in devices, and installments through financing.</p>
+                </div>
+            </section>
+
+            <section class="policy-section">
+                <h2 class="section-title"><span class="section-number">3</span>
+                    <span data-language-content="th">การเชื่อมต่อบริการภายนอก</span>
+                    <span data-language-content="en" hidden>Third-party services</span>
+                </h2>
+                <div data-language-content="th">
+                    <p>เมื่อใช้แชท AI ข้อความจะถูกส่งผ่านการเชื่อมต่อ HTTPS ไปยังบริการภายนอกสำหรับประเมินราคาซ่อมเบื้องต้น หากคุณกดปุ่มติดต่อ ระบบจะเปิด Facebook Page, LINE หรือ Google Maps ตามช่องทางที่เลือก</p>
+                    <p>การเปิดช่องทางติดต่อและแผนที่จะเกิดขึ้นเมื่อคุณเลือกกดลิงก์เท่านั้น และการใช้บริการภายนอกเป็นไปตามนโยบายของผู้ให้บริการนั้น</p>
+                </div>
+                <div data-language-content="en" hidden>
+                    <p>When you use AI chat, your question is sent over HTTPS to an external service for a preliminary repair estimate. If you choose a contact button, it opens the selected Facebook Page, LINE, or Google Maps service.</p>
+                    <p>Contact and map services open only when you choose their links. Your use of those services is subject to their own privacy policies.</p>
+                </div>
+            </section>
+
+            <section class="policy-section">
+                <h2 class="section-title"><span class="section-number">4</span>
+                    <span data-language-content="th">ความปลอดภัยและการเก็บรักษาข้อมูล</span>
+                    <span data-language-content="en" hidden>Security and retention</span>
+                </h2>
+                <div data-language-content="th">
+                    <p>เว็บไซต์ใช้การเชื่อมต่อ HTTPS สำหรับการรับส่งข้อมูล และ Channel M ไม่นำข้อความสอบถามไปขายต่อให้บุคคลที่สาม ข้อความที่ส่งให้บริการ AI อาจได้รับการประมวลผลตามเงื่อนไขและนโยบายความเป็นส่วนตัวของผู้ให้บริการดังกล่าว</p>
+                </div>
+                <div data-language-content="en" hidden>
+                    <p>The website uses HTTPS connections for data transmission. Channel M does not sell inquiry messages to third parties. Messages sent to the AI service may be processed under that provider’s terms and privacy policy.</p>
+                </div>
+            </section>
+
+            <section class="policy-section" id="contact">
+                <h2 class="section-title"><span class="section-number">5</span>
+                    <span data-language-content="th">สิทธิของผู้ใช้ตาม PDPA และช่องทางติดต่อร้าน</span>
+                    <span data-language-content="en" hidden>Your rights under Thailand’s PDPA and contact</span>
+                </h2>
+                <div data-language-content="th">
+                    <p>คุณสามารถใช้สิทธิตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล เช่น ขอเข้าถึงหรือรับสำเนาข้อมูล ขอแก้ไขหรือลบข้อมูล ขอจำกัดหรือคัดค้านการประมวลผล และถอนความยินยอมเมื่อใช้ฐานความยินยอมได้ ทั้งนี้เป็นไปตามเงื่อนไขและข้อยกเว้นของกฎหมาย</p>
+                    <p>ติดต่อร้าน Channel M ชั้น 2 โซน e-center หน้า Shop True, 55/88-89 หมู่ที่ 1 ถนนสุขุมวิท ตำบลเสม็ด อำเภอเมืองชลบุรี จังหวัดชลบุรี 20000 หรือโทร 086-577-5555 และ 064-993-5445</p>
+                </div>
+                <div data-language-content="en" hidden>
+                    <p>Subject to applicable legal conditions and exceptions, you may exercise rights under Thailand’s Personal Data Protection Act, including requesting access to or a copy of your information, correction or deletion, restriction or objection to processing, and withdrawal of consent where processing is based on consent.</p>
+                    <p>Contact Channel M, 2nd floor, e-center Zone, in front of True Shop, at 55/88-89 Moo 1, Sukhumvit Road, Samet, Mueang Chonburi, Chonburi 20000, Thailand. Call 086-577-5555 or 064-993-5445.</p>
+                </div>
+                <div class="contact-actions">
+                    <a class="contact-button facebook-button" href="https://www.facebook.com/profile.php?id=61596390506237" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                        <span data-language-content="th">Facebook Page • ติดต่อร้าน</span>
+                        <span data-language-content="en" hidden>Facebook Page • Contact the store</span>
+                    </a>
+                    <a class="contact-button line-button" href="https://line.me/ti/p/xmXaoUxuSE" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-line" aria-hidden="true"></i>
+                        <span data-language-content="th">LINE • ช่องทางติดต่อรอง</span>
+                        <span data-language-content="en" hidden>LINE • Secondary contact</span>
+                    </a>
+                    <a class="contact-button map-button" href="https://share.google/LpzQkxGI5LINBqWep" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                        <span data-language-content="th">เปิดแผนที่ร้าน</span>
+                        <span data-language-content="en" hidden>Open store map</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span data-language-content="th">Channel M • นโยบายความเป็นส่วนตัว</span>
+        <span data-language-content="en" hidden>Channel M • Privacy Policy</span>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+
+        function setTheme(theme) {
+            const selectedTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = selectedTheme;
+            themeColor.content = selectedTheme === 'dark' ? '#111827' : '#F4F7FA';
+            themeIcon.className = `fa-solid ${selectedTheme === 'dark' ? 'fa-sun' : 'fa-moon'}`;
+            const label = selectedTheme === 'dark' ? 'เปลี่ยนเป็นธีมสว่าง' : 'เปลี่ยนเป็นธีมมืด';
+            const englishLabel = selectedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggle.setAttribute('aria-label', document.documentElement.lang === 'en' ? englishLabel : label);
+            themeToggle.title = document.documentElement.lang === 'en' ? englishLabel : label;
+            try {
+                localStorage.setItem('theme', selectedTheme);
+            } catch (error) {
+                console.warn('Unable to save the theme preference.', error);
+            }
+        }
+
+        function setLanguage(language) {
+            const selectedLanguage = language === 'en' ? 'en' : 'th';
+            document.documentElement.lang = selectedLanguage;
+            document.title = selectedLanguage === 'en' ? 'Privacy Policy | Channel M' : 'นโยบายความเป็นส่วนตัว | Channel M';
+            document.querySelector('meta[name="description"]').content = selectedLanguage === 'en'
+                ? 'Channel M privacy policy for the website and preliminary repair estimate service.'
+                : 'นโยบายความเป็นส่วนตัวของ Channel M สำหรับเว็บไซต์และบริการประเมินราคาซ่อมเบื้องต้น';
+            document.querySelectorAll('[data-language-content]').forEach(element => {
+                element.hidden = element.dataset.languageContent !== selectedLanguage;
+            });
+            document.querySelectorAll('[data-language-button]').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.languageButton === selectedLanguage));
+            });
+            const label = document.documentElement.dataset.theme === 'dark' ? 'เปลี่ยนเป็นธีมสว่าง' : 'เปลี่ยนเป็นธีมมืด';
+            const englishLabel = document.documentElement.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggle.setAttribute('aria-label', selectedLanguage === 'en' ? englishLabel : label);
+            themeToggle.title = selectedLanguage === 'en' ? englishLabel : label;
+            try {
+                localStorage.setItem('language', selectedLanguage);
+            } catch (error) {
+                console.warn('Unable to save the language preference.', error);
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+        });
+        document.querySelectorAll('[data-language-button]').forEach(button => {
+            button.addEventListener('click', () => setLanguage(button.dataset.languageButton));
+        });
+        setTheme(document.documentElement.dataset.theme);
+        setLanguage(document.documentElement.lang);
+    </script>
+</body>
+</html>
