@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F7FA">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="ไม่พบหน้าที่คุณต้องการ — Channel M">
+    <title>ไม่พบหน้า | Channel M</title>
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            const savedLanguage = localStorage.getItem('language');
+            document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+            document.documentElement.lang = savedLanguage === 'en' ? 'en' : 'th';
+            document.querySelector('meta[name="theme-color"]').content =
+                document.documentElement.dataset.theme === 'dark' ? '#111827' : '#F4F7FA';
+        } catch (error) {
+            console.warn('Unable to read saved preferences.', error);
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #F4F7FA;
+            --card-bg: #FFFFFF;
+            --border-color: #DCE6F2;
+            --heading-color: #0f172a;
+            --text-color: #334155;
+            --muted-color: #64748b;
+        }
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --page-bg: #111827;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --heading-color: #f1f5f9;
+            --text-color: #cbd5e1;
+            --muted-color: #94a3b8;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { min-height: 100%; }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--page-bg);
+            color: var(--text-color);
+            font-family: "Prompt", sans-serif;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+        [hidden] { display: none !important; }
+        .site-header {
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+        .header-inner, main {
+            width: min(100% - 2rem, 68rem);
+            margin-inline: auto;
+        }
+        .header-inner {
+            min-height: 4.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: .75rem 1rem;
+            padding-block: .6rem;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: .7rem;
+            color: var(--heading-color);
+            font: 700 1.15rem "Space Grotesk", sans-serif;
+            text-decoration: none;
+        }
+        .brand-mark {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: grid;
+            place-items: center;
+            border-radius: .8rem;
+            background: linear-gradient(135deg, #22d3ee, #2563eb);
+            color: #082f49;
+            font-size: 1.25rem;
+        }
+        .brand span:last-child span { color: #0284c7; }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: .5rem;
+        }
+        .lang-switch {
+            display: inline-flex;
+            padding: .2rem;
+            gap: .15rem;
+            border: 1px solid var(--border-color);
+            border-radius: .8rem;
+            background: var(--card-bg);
+        }
+        .lang-button, .theme-button {
+            min-height: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: .65rem;
+            font: 600 .85rem "Prompt", sans-serif;
+            cursor: pointer;
+        }
+        .lang-button {
+            min-width: 2.6rem;
+            padding: .35rem .55rem;
+            background: transparent;
+            color: var(--muted-color);
+        }
+        .lang-button[aria-pressed="true"] { background: #22d3ee; color: #082f49; }
+        .theme-button {
+            width: 2.5rem;
+            background: var(--card-bg);
+            border-color: var(--border-color);
+            color: var(--heading-color);
+        }
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding-block: clamp(2rem, 8vh, 5rem);
+        }
+        .error-card {
+            width: min(100%, 38rem);
+            padding: clamp(1.5rem, 6vw, 3rem);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            background: var(--card-bg);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, .08);
+            text-align: center;
+        }
+        .error-code {
+            display: block;
+            color: #0284c7;
+            font: 700 clamp(4rem, 18vw, 7rem)/1 "Space Grotesk", sans-serif;
+            letter-spacing: -.06em;
+        }
+        h1 {
+            margin: 1rem 0 .5rem;
+            color: var(--heading-color);
+            font-size: clamp(1.4rem, 5vw, 2rem);
+            line-height: 1.3;
+        }
+        .message { margin: 0; color: var(--muted-color); }
+        .actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: 1.5rem;
+        }
+        .action {
+            min-width: 0;
+            min-height: 2.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .55rem;
+            padding: .65rem 1rem;
+            border: 1px solid transparent;
+            border-radius: .8rem;
+            color: #fff;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            text-decoration: none;
+        }
+        .home-action { background: #0e7490; }
+        .facebook-action { background: #1877f2; }
+        .action i { flex: 0 0 auto; }
+        .action:hover { filter: brightness(.92); }
+        @media (max-width: 520px) {
+            .header-inner, main { width: min(100% - 1.25rem, 68rem); }
+            .header-inner { align-items: flex-start; }
+            .actions { display: grid; grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Channel M">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span>Channel <span>M</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="เลือกภาษา / Select language">
+                    <button class="lang-button" type="button" data-language-button="th" aria-pressed="true">TH</button>
+                    <button class="lang-button" type="button" data-language-button="en" aria-pressed="false">EN</button>
+                </div>
+                <button class="theme-button" id="theme-toggle" type="button" aria-label="เปลี่ยนเป็นธีมมืด" title="เปลี่ยนเป็นธีมมืด">
+                    <i class="fa-solid fa-moon" id="theme-icon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="error-card" aria-labelledby="error-title">
+            <span class="error-code" aria-hidden="true">404</span>
+            <h1 id="error-title">
+                <span data-language-content="th">ไม่พบหน้าที่คุณต้องการ</span>
+                <span data-language-content="en" hidden>Page not found</span>
+            </h1>
+            <p class="message">
+                <span data-language-content="th">ลิงก์อาจไม่ถูกต้องหรือหน้านี้อาจไม่มีอยู่แล้ว กลับไปยังหน้าหลักหรือติดต่อร้านได้เลย</span>
+                <span data-language-content="en" hidden>The link may be incorrect or the page may no longer exist. Return home or contact the store.</span>
+            </p>
+            <div class="actions">
+                <a class="action home-action" href="index.html">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <span data-language-content="th">กลับหน้าหลัก</span>
+                    <span data-language-content="en" hidden>Back to home</span>
+                </a>
+                <a class="action facebook-action" href="https://www.facebook.com/profile.php?id=61596390506237" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <span data-language-content="th">ติดต่อ Facebook Page</span>
+                    <span data-language-content="en" hidden>Contact Facebook Page</span>
+                </a>
+            </div>
+        </section>
+    </main>
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+
+        function setTheme(theme) {
+            const selectedTheme = theme === 'dark' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = selectedTheme;
+            themeColor.content = selectedTheme === 'dark' ? '#111827' : '#F4F7FA';
+            themeIcon.className = `fa-solid ${selectedTheme === 'dark' ? 'fa-sun' : 'fa-moon'}`;
+            const thLabel = selectedTheme === 'dark' ? 'เปลี่ยนเป็นธีมสว่าง' : 'เปลี่ยนเป็นธีมมืด';
+            const enLabel = selectedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggle.setAttribute('aria-label', document.documentElement.lang === 'en' ? enLabel : thLabel);
+            themeToggle.title = document.documentElement.lang === 'en' ? enLabel : thLabel;
+            try {
+                localStorage.setItem('theme', selectedTheme);
+            } catch (error) {
+                console.warn('Unable to save the theme preference.', error);
+            }
+        }
+
+        function setLanguage(language) {
+            const selectedLanguage = language === 'en' ? 'en' : 'th';
+            document.documentElement.lang = selectedLanguage;
+            document.querySelectorAll('[data-language-content]').forEach(element => {
+                element.hidden = element.dataset.languageContent !== selectedLanguage;
+            });
+            document.querySelectorAll('[data-language-button]').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.languageButton === selectedLanguage));
+            });
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            const thLabel = isDark ? 'เปลี่ยนเป็นธีมสว่าง' : 'เปลี่ยนเป็นธีมมืด';
+            const enLabel = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            themeToggle.setAttribute('aria-label', selectedLanguage === 'en' ? enLabel : thLabel);
+            themeToggle.title = selectedLanguage === 'en' ? enLabel : thLabel;
+            try {
+                localStorage.setItem('language', selectedLanguage);
+            } catch (error) {
+                console.warn('Unable to save the language preference.', error);
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+        });
+        document.querySelectorAll('[data-language-button]').forEach(button => {
+            button.addEventListener('click', () => setLanguage(button.dataset.languageButton));
+        });
+        setTheme(document.documentElement.dataset.theme);
+        setLanguage(document.documentElement.lang);
+    </script>
+</body>
+</html>
