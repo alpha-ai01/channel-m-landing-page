@@ -2415,8 +2415,8 @@
         let aiChatPending = false;
         const AI_CHAT_HISTORY_LIMIT = 12;
         const AI_CHAT_HISTORY_TIMEOUT_MS = 20 * 60 * 1000;
-        let aiChatHistory = [];
-        let aiChatLastMessageAt = 0;
+        let chatHistory = [];
+        let lastActiveTime = 0;
 
         function appendAIChatMessage(role, text) {
             const message = document.createElement('p');
@@ -2447,18 +2447,18 @@
 
         aiChatForm.addEventListener('submit', async event => {
             event.preventDefault();
-            const message = aiChatInput.value.trim();
-            if (!message || aiChatPending) return;
+            const userText = aiChatInput.value.trim();
+            if (!userText || aiChatPending) return;
 
             const now = Date.now();
-            if (aiChatLastMessageAt && now - aiChatLastMessageAt > AI_CHAT_HISTORY_TIMEOUT_MS) {
-                aiChatHistory = [];
+            if (lastActiveTime && now - lastActiveTime > AI_CHAT_HISTORY_TIMEOUT_MS) {
+                chatHistory = [];
             }
-            const history = aiChatHistory.slice(-AI_CHAT_HISTORY_LIMIT);
+            lastActiveTime = now;
 
             aiChatPending = true;
             aiChatInput.value = '';
-            appendAIChatMessage('customer', message);
+            appendAIChatMessage('customer', userText);
             aiChatTyping.hidden = false;
             aiChatContent.scrollTop = aiChatContent.scrollHeight;
 
@@ -2475,7 +2475,6 @@
                     server: 'ขออภัย ระบบแชทขัดข้องชั่วคราว กรุณาลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ',
                     response: 'ขออภัย ระบบแชทไม่สามารถอ่านคำตอบได้ กรุณาลองใหม่ภายหลัง หรือติดต่อร้านผ่านปุ่ม Facebook Page หรือ LINE บนหน้าเว็บค่ะ'
                 };
-            const prompt = `You are Channel M's repair price assistant. Answer only about preliminary repair estimates, device symptoms, and the store's service terms. Reply in the user's language. Do not invent exact prices; explain that estimates are preliminary and ask for the device model or symptoms when needed. Never include URLs, links, social media handles, phone numbers, addresses, or names of finance companies or financial institutions. For questions outside this scope, politely say you can help only with repair estimates, symptoms, and service terms.`;
             const controller = new AbortController();
             const timeoutMs = 15000;
             const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -2487,7 +2486,7 @@
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify({ message, history, query: message, prompt, context: 'channel-m' }),
+                    body: JSON.stringify({ message: userText, history: chatHistory }),
                     signal: controller.signal
                 });
                 if (!response.ok) {
@@ -2500,12 +2499,14 @@
                 const cleanReply = removeContactDetails(reply || '');
                 if (!cleanReply) throw new Error('RAG chat returned an empty reply.');
                 appendAIChatMessage('assistant', cleanReply);
-                aiChatHistory = [
-                    ...history,
-                    { role: 'user', text: message },
+                chatHistory.push(
+                    { role: 'user', text: userText },
                     { role: 'model', text: cleanReply }
-                ].slice(-AI_CHAT_HISTORY_LIMIT);
-                aiChatLastMessageAt = Date.now();
+                );
+                if (chatHistory.length > AI_CHAT_HISTORY_LIMIT) {
+                    chatHistory.splice(0, chatHistory.length - AI_CHAT_HISTORY_LIMIT);
+                }
+                lastActiveTime = Date.now();
             } catch (error) {
                 const requestDetails = { endpoint: RAG_CHAT_API_URL, method: 'POST', timeoutMs };
                 let fallbackMessage = fallbackMessages.response;
