@@ -29,3 +29,6 @@ dist/
 build/
 .wrangler/
 EOF
+
+.dev.vars*
+!.dev.vars.example
