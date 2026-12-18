@@ -1,15 +1,15 @@
 [
   {
-    "id": "android-lineup-01",
+    "id": "smartphone-lineup-01",
     "category": "delivery",
-    "title_th": "ตรวจสอบรุ่นและสเปกก่อนซื้อสมาร์ทโฟน Android",
-    "title_en": "Check Android model and specifications before purchase",
+    "title_th": "ตรวจสอบรุ่นและสเปกก่อนซื้อสมาร์ทโฟน",
+    "title_en": "Check smartphone model and specifications before purchase",
     "excerpt_th": "ยืนยันรุ่น หน่วยความจำ หน้าจอ กล้อง และเงื่อนไขการรับประกันก่อนตัดสินใจ",
     "excerpt_en": "Confirm the model, memory, display, cameras and warranty terms before buying.",
     "body_th": "โทรศัพท์ในซีรีส์เดียวกันอาจมีชิป หน้าจอ กล้อง และเงื่อนไขประกันต่างกัน ให้ตรวจเลขรุ่น หน่วยความจำ สภาพเครื่องและอุปกรณ์เสริมตรงกับรายการ ก่อนทดสอบหน้าจอ ลำโพง กล้อง Wi-Fi และแบตเตอรี่ สำหรับเครื่องมือสองพาร์ทตรวจ IMEI และสภาพการใช้งาน",
     "body_en": "Phones in the same series can use different chips, cameras, displays or warranty terms. Check the exact model number, memory, device condition and accessories against the listing, then test the display, speakers, cameras, Wi-Fi and battery. For used devices, verify the IMEI and its usage condition.",
-    "alt_th": "สมาร์ทโฟน Android หลายรุ่นจัดแสดงสำหรับตรวจสเปกและสภาพเครื่อง",
-    "alt_en": "Several Android smartphone models displayed for specification and condition checks",
+    "alt_th": "สมาร์ทโฟนหลายรุ่นจัดแสดงสำหรับตรวจสเปกและสภาพเครื่อง",
+    "alt_en": "Several smartphone models displayed for specification and condition checks",
     "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.20.jpeg",
     "icon": "fa-mobile-screen-button",
     "date": "2026-12-13"
@@ -72,21 +72,6 @@
     "alt_en": "Technician diagnosing and repairing a smartphone mainboard at a workbench",
     "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.25 (1).jpeg",
     "icon": "fa-microchip",
-    "date": "2026-12-13"
-  },
-  {
-    "id": "account-recovery-01",
-    "category": "tips",
-    "title_th": "แก้บัญชีล็อกให้ปลอดภัย: ยืนยันเจ้าของและสำรองข้อมูล",
-    "title_en": "Account recovery: verify ownership and back up data safely",
-    "excerpt_th": "Apple ID, iCloud หรือ Gmail ที่ถูกล็อกต้องยืนยันเจ้าของและดำเนินการผ่านช่องทางผู้ให้บริการ",
-    "excerpt_en": "Locked Apple ID, iCloud or Gmail accounts require verified ownership and the provider's official process.",
-    "body_th": "ก่อนล้างหรือรีเซ็ตเครื่องให้สำรองข้อมูลที่ยังเข้าถึงได้ เตรียมอีเมล รหัสกู้คืน เลขซีเรียลและหลักฐานการครอบครอง การกู้ Apple ID/iCloud หรือ Gmail ต้องผ่านขั้นตอนยืนยันตัวตน ห้ามส่งรหัสผ่านหรือรหัส OTP ทางแชท และไม่ควรใช้เครื่องมือข้ามการเปิดใช้งานถ้าไม่มีสิทธิ์ตามกฎหมาย",
-    "body_en": "Back up accessible data before resetting and prepare recovery emails, serial numbers and proof of ownership. Apple ID, iCloud and Gmail recovery must follow the provider's identity verification process. Never share passwords or OTP codes in chat, and do not bypass activation protections without legal authorization.",
-    "alt_th": "ภาพคำแนะนำการแก้ไข Apple ID iCloud ที่ถูกล็อกอย่างปลอดภัย",
-    "alt_en": "Information graphic for secure Apple ID and iCloud locked-account recovery",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.26 (1).jpeg",
-    "icon": "fa-user-shield",
     "date": "2026-12-13"
   }
 ]
