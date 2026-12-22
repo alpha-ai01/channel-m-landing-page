@@ -10,7 +10,7 @@
     "body_en": "Phones in the same series can use different chips, cameras, displays or warranty terms. Check the exact model number, memory, device condition and accessories against the listing, then test the display, speakers, cameras, Wi-Fi and battery. For used devices, verify the IMEI and its usage condition.",
     "alt_th": "สมาร์ทโฟนหลายรุ่นจัดแสดงสำหรับตรวจสเปกและสภาพเครื่อง",
     "alt_en": "Several smartphone models displayed for specification and condition checks",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.20.jpeg",
+    "image": "images/board/board-photo-04.jpeg",
     "icon": "fa-mobile-screen-button",
     "date": "2026-12-13"
   },
@@ -25,7 +25,7 @@
     "body_en": "Slow or failed charging can come from the cable or adapter, debris or corrosion in the port, or a damaged charging circuit. Start with a known-good cable and adapter, then inspect the port and measure current draw. Never probe a port with sharp metal, which can short pins; confirm the model before replacing the port or board.",
     "alt_th": "อุปกรณ์วัดค่าและโทรศัพท์วางบนโต๊ะวินิจฉัยปัญหาการชาร์จ",
     "alt_en": "Test instruments and a phone on a workbench used for charging diagnosis",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.19.jpeg",
+    "image": "images/board/board-photo-03.jpeg",
     "icon": "fa-bolt",
     "date": "2026-12-13"
   },
@@ -40,7 +40,7 @@
     "body_en": "Lithium batteries degrade with age and heat, reducing capacity or causing shutdowns under load. If swelling lifts the screen or back cover, power the device off, unplug it and do not press, puncture or remove the battery. A technician should inspect the battery and affected parts before fitting a compatible replacement.",
     "alt_th": "โทรศัพท์ เครื่องชาร์จและแบตเตอรี่สำหรับดูแลและตรวจอาการแบตเสื่อม",
     "alt_en": "A phone, charger and battery illustrating battery health and safety",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.19 (3).jpeg",
+    "image": "images/board/board-photo-02.jpeg",
     "icon": "fa-battery-quarter",
     "date": "2026-12-13"
   },
@@ -51,11 +51,11 @@
     "title_en": "Test the phone and document its condition before handover",
     "excerpt_th": "ตรวจหน้าจอ กล้อง การเชื่อมต่อและส่วนเสริมพร้อมยืนยันเงื่อนไขก่อนส่งมอบ",
     "excerpt_en": "Check the display, cameras, connectivity and accessories and confirm terms before handover.",
-    "body_th": "ก่อนรับมอบให้ทดสอบหน้าจอและทัชสกรีน กล้อง ลำโพง ไมโครโฟน Wi-Fi/เครือข่าย Bluetooth พอร์ตชาร์จ และ Face ID/Touch ID ตามรุ่น บันทึกสภาพเครื่อง อุปกรณ์เสริม และเลขซีเรียลช่วยให้การติดต่อประกันและงานซ่อมแยกสภาพเดิมกับความเสียหายที่เกิดภายหลังได้ชัดเจน",
-    "body_en": "Before handover, test the display and touch response, cameras, speakers, microphones, Wi-Fi/mobile data, Bluetooth, charging port and Face ID or Touch ID as applicable. Recording the device condition, accessories and serial number makes warranty and later repair assessments clearer.",
+    "body_th": "ก่อนรับมอบให้ทดสอบหน้าจอและทัชสกรีน กล้อง ลำโพง ไมโครโฟน Wi-Fi/เครือข่าย Bluetooth พอร์ตชาร์จ และระบบยืนยันตัวตนตามรุ่น บันทึกสภาพเครื่อง อุปกรณ์เสริม และเลขซีเรียลช่วยให้การติดต่อประกันและงานซ่อมแยกสภาพเดิมกับความเสียหายที่เกิดภายหลังได้ชัดเจน",
+    "body_en": "Before handover, test the display and touch response, cameras, speakers, microphones, Wi-Fi or mobile data, Bluetooth, charging port and supported biometric unlock functions. Recording the device condition, accessories and serial number makes warranty and later repair assessments clearer.",
     "alt_th": "พนักงานช่วยลูกค้าทดสอบและยืนยันสมาร์ทโฟนหน้าร้าน",
     "alt_en": "Store staff helping a customer test and confirm a smartphone",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.22.jpeg",
+    "image": "images/board/board-photo-05.jpeg",
     "icon": "fa-clipboard-check",
     "date": "2026-12-13"
   },
@@ -70,7 +70,7 @@
     "body_en": "No power, charging failure, display faults, camera problems or lost network access can originate in different circuits. A technician should measure voltages and traces before replacing chips or ICs, and document the fault path. Microsoldering requires controlled testing of power, function and post-repair stability.",
     "alt_th": "ช่างกำลังวินิจฉัยและซ่อมเมนบอร์ดสมาร์ทโฟนบนโต๊ะงาน",
     "alt_en": "Technician diagnosing and repairing a smartphone mainboard at a workbench",
-    "image": "images/board/WhatsApp Image 2026-12-13 at 16.13.25 (1).jpeg",
+    "image": "images/board/board-photo-07.jpeg",
     "icon": "fa-microchip",
     "date": "2026-12-13"
   }
