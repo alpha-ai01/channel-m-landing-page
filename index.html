@@ -25,7 +25,7 @@
 <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WN3PJ3SP" title="Google Tag Manager"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    height="0" width="0" class="gtm-noscript-frame"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <header class="site-header">
         <div class="header-inner">
@@ -61,9 +61,20 @@
     </header>
     <main>
         <section class="page-hero">
-            <span class="eyebrow" data-th="ยินดีต้อนรับสู่ Channel M" data-en="WELCOME TO CHANNEL M">ยินดีต้อนรับสู่ Channel M</span>
-            <h1 data-th="มือถือและบริการที่คุณต้องการ ในที่เดียว" data-en="Devices and services, all in one place">มือถือและบริการที่คุณต้องการ ในที่เดียว</h1>
-            <p class="lead" data-th="เลือกดูข้อมูลซื้อ ขาย เทิร์น ผ่อน บริการหน้าร้าน งานซ่อม และมาตรฐานรับประกัน หรือดูที่ตั้งและเวลาเปิดทำการของร้าน" data-en="Explore buying, selling, trade-ins, installments, in-store services, repairs and warranty information, or find the store location and hours.">เลือกดูข้อมูลซื้อ ขาย เทิร์น ผ่อน บริการหน้าร้าน งานซ่อม และมาตรฐานรับประกัน หรือดูที่ตั้งและเวลาเปิดทำการของร้าน</p>
+            <div class="hero-copy">
+                <span class="eyebrow" data-th="ยินดีต้อนรับสู่ Channel M" data-en="WELCOME TO CHANNEL M">ยินดีต้อนรับสู่ Channel M</span>
+                <h1 data-th="มือถือและบริการที่คุณต้องการ ในที่เดียว" data-en="Devices and services, all in one place">มือถือและบริการที่คุณต้องการ ในที่เดียว</h1>
+                <p class="lead" data-th="เลือกดูข้อมูลซื้อ ขาย เทิร์น ผ่อน บริการหน้าร้าน งานซ่อม และมาตรฐานรับประกัน หรือดูที่ตั้งและเวลาเปิดทำการของร้าน" data-en="Explore buying, selling, trade-ins, installments, in-store services, repairs and warranty information, or find the store location and hours.">เลือกดูข้อมูลซื้อ ขาย เทิร์น ผ่อน บริการหน้าร้าน งานซ่อม และมาตรฐานรับประกัน หรือดูที่ตั้งและเวลาเปิดทำการของร้าน</p>
+                <div class="action-row hero-actions">
+                    <a class="button" href="tel:0865775555" data-th="สอบถาม&nbsp;/&nbsp;ประเมินราคา" data-en="Ask&nbsp;/&nbsp;get an estimate">สอบถาม&nbsp;/&nbsp;ประเมินราคา</a>
+                    <a class="button secondary" href="contact.html" data-th="ดูที่ตั้งร้าน" data-en="View store location">ดูที่ตั้งร้าน</a>
+                </div>
+            </div>
+            <aside class="hero-summary" aria-label="ข้อมูลร้าน">
+                <span class="eyebrow" data-th="แวะมาที่ร้าน" data-en="VISIT OUR STORE">แวะมาที่ร้าน</span>
+                <p class="hero-hours" data-th="เปิดทุกวัน 10:00-21:00 น." data-en="Open daily 10:00 AM-9:00 PM">เปิดทุกวัน 10:00-21:00 น.</p>
+                <p class="hero-location" data-th="ชั้น 2 โซน e-center เซ็นทรัลชลบุรี" data-en="2nd floor, e-center, Central Chonburi">ชั้น 2 โซน e-center เซ็นทรัลชลบุรี</p>
+            </aside>
         </section>
         <section aria-labelledby="services-title">
             <h2 id="services-title" data-th="เลือกดูบริการและข้อมูลร้าน" data-en="Explore services and store information">เลือกดูบริการและข้อมูลร้าน</h2>
@@ -72,31 +83,37 @@
                     <span class="card-icon"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i></span>
                     <h3><a href="trade-in.html" data-th="ซื้อ-ขาย-เทิร์น / ผ่อน" data-en="Buy, sell, trade in / installments">ซื้อ-ขาย-เทิร์น / ผ่อน</a></h3>
                     <p data-th="สอบถามสินค้า การซื้อขายและเทิร์นเครื่อง พร้อมข้อมูลการผ่อนชำระผ่านไฟแนนซ์" data-en="Ask about products, buying, selling and trade-ins, along with installment information through financing.">สอบถามสินค้า การซื้อขายและเทิร์นเครื่อง พร้อมข้อมูลการผ่อนชำระผ่านไฟแนนซ์</p>
+                    <a class="card-link" href="trade-in.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
                 <article class="card">
                     <span class="card-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
                     <h3><a href="services.html" data-th="บริการหน้าร้าน" data-en="In-store services">บริการหน้าร้าน</a></h3>
                     <p data-th="ตรวจเช็ก ย้ายข้อมูล ติดฟิล์ม สำรองข้อมูล และให้คำปรึกษาการใช้งาน" data-en="Device checks, data transfer, screen protectors, data backup and usage guidance.">ตรวจเช็ก ย้ายข้อมูล ติดฟิล์ม สำรองข้อมูล และให้คำปรึกษาการใช้งาน</p>
+                    <a class="card-link" href="services.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
                 <article class="card">
                     <span class="card-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span>
                     <h3><a href="repair.html" data-th="บริการซ่อมและเปลี่ยนอะไหล่" data-en="Repair and parts replacement">บริการซ่อมและเปลี่ยนอะไหล่</a></h3>
                     <p data-th="เปลี่ยนแบตเตอรี่หรือหน้าจอ ตรวจเช็กอาการเสีย และประเมินราคาก่อนซ่อม" data-en="Battery or screen replacement, issue diagnosis and an estimate before repair.">เปลี่ยนแบตเตอรี่หรือหน้าจอ ตรวจเช็กอาการเสีย และประเมินราคาก่อนซ่อม</p>
+                    <a class="card-link" href="repair.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
                 <article class="card">
                     <span class="card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
                     <h3><a href="warranty.html" data-th="มาตรฐานรับประกัน" data-en="Warranty standards">มาตรฐานรับประกัน</a></h3>
                     <p data-th="อ่านเงื่อนไขรับประกันสินค้า เครื่องมือสอง และงานซ่อมก่อนตัดสินใจ" data-en="Review warranty terms for products, used devices and repairs before deciding.">อ่านเงื่อนไขรับประกันสินค้า เครื่องมือสอง และงานซ่อมก่อนตัดสินใจ</p>
+                    <a class="card-link" href="warranty.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
                 <article class="card">
                     <span class="card-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
                     <h3><a href="board.html" data-th="บอร์ดกิจกรรม" data-en="News and activities">บอร์ดกิจกรรม</a></h3>
                     <p data-th="ติดตามข่าวสาร โปรโมชัน รีวิวส่งมอบเครื่อง และกิจกรรมร้าน Channel M" data-en="Follow store news, promotions, device handovers and Channel M activities.">ติดตามข่าวสาร โปรโมชัน รีวิวส่งมอบเครื่อง และกิจกรรมร้าน Channel M</p>
+                    <a class="card-link" href="board.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
                 <article class="card">
                     <span class="card-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
                     <h3><a href="contact.html" data-th="ที่ตั้งร้าน &amp; เวลาเปิด-ปิด" data-en="Location &amp; opening hours">ที่ตั้งร้าน &amp; เวลาเปิด-ปิด</a></h3>
                     <p data-th="ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี เปิดทุกวัน 10:00 - 21:00 น." data-en="2nd floor, e-center, in front of Shop True, Central Chonburi. Open daily 10:00 AM–9:00 PM.">ชั้น 2 โซน e-center หน้า Shop True เซ็นทรัลชลบุรี เปิดทุกวัน 10:00 - 21:00 น.</p>
+                    <a class="card-link" href="contact.html" data-th="ดูรายละเอียด →" data-en="View details →">ดูรายละเอียด →</a>
                 </article>
             </div>
         </section>
@@ -111,7 +128,7 @@
                 <a href="board.html">บอร์ดกิจกรรม</a>
                 <a href="contact.html">ที่ตั้งร้าน &amp; เวลาเปิด-ปิด</a>
             </nav>
-            <p class="footer-details">Channel M • ชั้น 2 โซน e-center หน้า Shop True • เซ็นทรัลชลบุรี<br><a href="tel:0865775555">โทร&nbsp;086&#8209;577&#8209;5555</a> · <a href="tel:0649935445">064&#8209;993&#8209;5445</a> · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
+            <p class="footer-details">Channel M • ชั้น 2 โซน e-center หน้า Shop True • เซ็นทรัลชลบุรี<br><a href="tel:0865775555">โทร&nbsp;086&#8209;577&#8209;5555</a> · <a href="tel:0649935445">064&#8209;993&#8209;5445</a> · <a href="https://www.facebook.com/profile.php?id=61596390506237" target="_blank" rel="noopener noreferrer">Facebook Page</a> · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
             <p class="footer-details">© <span id="current-year"></span> Channel M</p>
         </div>
     </footer>
