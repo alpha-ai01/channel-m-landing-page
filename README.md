@@ -18,3 +18,17 @@ language controls, and the AI chat widget.
 The AI assistant chat box sends requests to:
 
 `https://techsmartfix-ai-landing.onrender.com/api/demo-chat`
+
+## Deployment status
+
+- **Status:** Live
+- **Platform:** Cloudflare Pages
+- **Custom domain:** `https://fix-center.win`
+- **Deployment verification:** Passed (`HTTP 200`)
+
+## Configuration status
+
+- **Status:** Passed
+- **Frontend:** Cloudflare Pages
+- **Custom domain:** `https://fix-center.win`
+- **Backend knowledge update URL:** `https://bot.techsmartfix-it.org/api/knowledge/update`
