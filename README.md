@@ -17,7 +17,7 @@ language controls, and the AI chat widget.
 
 The AI assistant chat box sends requests to:
 
-`https://techsmartfix-ai-landing.onrender.com/api/demo-chat`
+`https://bot.techsmartfix-it.org/api/knowledge/update`
 
 ## Deployment status
 

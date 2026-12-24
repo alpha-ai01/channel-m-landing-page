@@ -75,7 +75,7 @@
     const chatMessages = document.getElementById('chat-messages');
     if (!chatPanel || !chatToggle || !chatForm || !chatInput || !chatMessages) return;
 
-    const endpoint = 'https://techsmartfix-ai-landing.onrender.com/api/demo-chat';
+    const endpoint = 'https://bot.techsmartfix-it.org/api/knowledge/update';
     const history = [];
 
     function appendMessage(text, type = '') {
